@@ -227,7 +227,7 @@ createPluginServer({ adapter });
 
 | 平台 | 路径 |
 |---|---|
-| Windows | `%APPDATA%\HarnessBridge\harnessbridge\plugins` |
+| Windows | `%APPDATA%\@harnessbridge\desktop\harnessbridge\plugins` |
 | macOS | `~/Library/Application Support/HarnessBridge/harnessbridge/plugins` |
 | Linux | `~/.config/HarnessBridge/harnessbridge/plugins` |
 

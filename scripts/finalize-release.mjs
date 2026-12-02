@@ -39,6 +39,19 @@ run(
     env: process.env,
   },
 );
+run(
+  "pwsh",
+  [
+    "-NoProfile",
+    "-File",
+    path.join(repoRoot, "scripts", "package-plugin-bundle.ps1"),
+    "-ReleaseDir",
+    releaseDir,
+    "-Version",
+    version,
+  ],
+  { cwd: repoRoot, stdio: "inherit", env: process.env },
+);
 run(process.execPath, [path.join(repoRoot, "scripts", "generate-release-manifest.mjs")]);
 
 console.log(`Release finalized: ${releaseDir}`);

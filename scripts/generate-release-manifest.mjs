@@ -4,6 +4,15 @@ import path from "node:path";
 import { getGitCommit, getProductVersion, resolveReleaseDir } from "./lib/paths.mjs";
 
 const releaseDir = resolveReleaseDir();
+const version = getProductVersion();
+const publicAssetNames = new Set([
+  `HPort-Setup-${version}-x64.exe`,
+  `HPort-Setup-${version}-x64.exe.blockmap`,
+  `HPort-Portable-${version}-x64.exe`,
+  `HPort-Plugins-${version}-x64.zip`,
+  "latest.yml",
+  "sbom.cdx.json",
+]);
 const excludedNames = new Set(["SHA256SUMS.txt", "release-manifest.json", "builder-debug.yml"]);
 
 async function collectFiles(directory) {
@@ -42,7 +51,8 @@ if (records.length === 0) {
   throw new Error(`No release artifacts found in ${releaseDir}`);
 }
 
-const checksumLines = records.map((record) => `${record.sha256}  ${record.path}`);
+const checksumRecords = records.filter((record) => publicAssetNames.has(record.path));
+const checksumLines = checksumRecords.map((record) => `${record.sha256}  ${record.path}`);
 await writeFile(path.join(releaseDir, "SHA256SUMS.txt"), `${checksumLines.join("\n")}\n`, "utf8");
 
 const manifest = {

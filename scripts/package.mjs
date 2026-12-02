@@ -10,7 +10,7 @@ const releaseDir = resolveReleaseDir();
 await mkdir(releaseDir, { recursive: true });
 
 process.env.HARNESSBRIDGE_RELEASE_DIR = releaseDir;
-process.env.HARNESSBRIDGE_UPDATE_URL ??= "https://github.com/harnessbridge/harnessbridge/releases/latest/download";
+process.env.HARNESSBRIDGE_UPDATE_URL ??= "https://github.com/luji12311/hport/releases/latest/download";
 process.env.HARNESSBRIDGE_UPDATE_CHANNEL ??= "latest";
 if (process.env.npm_execpath?.toLowerCase().includes("pnpm")) {
   process.env.HARNESSBRIDGE_PNPM_CLI = process.env.npm_execpath;

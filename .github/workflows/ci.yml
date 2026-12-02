@@ -18,7 +18,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 45
     env:
-      HARNESSBRIDGE_UPDATE_URL: https://github.com/harnessbridge/harnessbridge/releases/latest/download
+      HARNESSBRIDGE_UPDATE_URL: https://github.com/luji12311/hport/releases/latest/download
       HARNESSBRIDGE_UPDATE_CHANNEL: latest
       SIGNING_CERT_BASE64: ${{ secrets.CSC_LINK }}
       SIGNING_CERT_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
@@ -103,11 +103,12 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            release/*.exe
-            release/*.zip
+            release/HPort-Setup-*.exe
+            release/HPort-Setup-*.exe.blockmap
+            release/HPort-Portable-*.exe
+            release/HPort-Plugins-*.zip
             release/latest.yml
-            release/*.blockmap
-            release/*.json
+            release/sbom.cdx.json
             release/SHA256SUMS.txt
           fail_on_unmatched_files: true
           generate_release_notes: true

@@ -25,6 +25,22 @@ The desktop app uses Electron, React and TypeScript. The migration engine is ind
 
 <p align="center"><img src="docs/assets/hport-overview.png" width="920" alt="HPort migration wizard"></p>
 
+## Install and use
+
+**System requirements:** Windows 10 or 11, 64-bit (x64).
+
+1. Open [Releases](https://github.com/luji12311/hport/releases/latest) and download **HPort-Setup-0.1.0-x64.exe** (recommended).
+2. Run the installer and follow the on-screen instructions. For a no-install option, download **HPort-Portable-0.1.0-x64.exe** and run it directly.
+3. For offline plugin installation, optionally download **HPort-Plugins-0.1.0-x64.zip** and extract it to a local folder.
+4. On first launch, open **Plugins** from the left navigation. Install the adapters for the tools you use from the built-in store, or use local-folder installation for the extracted offline plugin pack.
+5. Open **My conversations**, discover the local sessions you want to move, and start a migration to your chosen target tool.
+
+The plugin store is on the **Plugins** page. Installed external plugins are stored in:
+
+```text
+%APPDATA%\@harnessbridge\desktop\harnessbridge\plugins
+```
+
 ## Project focus
 
 ### 1. Easy migration between AI applications

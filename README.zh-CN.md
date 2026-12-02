@@ -25,6 +25,30 @@ HPort 是一个本地优先的 AI 对话迁移工作台。它把不同 AI 工具
 
 <p align="center"><img src="docs/assets/hport-overview.png" width="920" alt="HPort migration wizard"></p>
 
+## 安装与使用
+
+> 适用于 **Windows 10 / Windows 11 x64**。推荐从 [Releases](https://github.com/luji12311/hport/releases/latest) 下载安装版；便携版与离线插件包按需选择。
+
+### 下载
+
+| 文件 | 用途 |
+|---|---|
+| `HPort-Setup-0.1.0-x64.exe` | **推荐**：安装版，双击后按向导完成安装 |
+| `HPort-Portable-0.1.0-x64.exe` | 便携版，放到可写目录后直接双击运行 |
+| `HPort-Plugins-0.1.0-x64.zip` | 可选的离线插件包，适合离线环境或批量部署 |
+
+### 首次启动
+
+1. 运行安装版或便携版，打开 HPort。
+2. 进入左侧导航 **插件**，在页面顶部的 **插件商店** 按需安装适配器。
+3. 使用离线插件包时，先将 ZIP 解压，再进入 **插件管理 → 本地安装**，选择解压后的插件目录或仓库根目录。
+4. 打开 **我的对话**，等待本机会话扫描完成，确认来源工具和会话。
+5. 进入 **迁移对话**，选择来源与目标工具，按向导完成预检、备份、迁移和验证。
+
+### 插件商店位置
+
+左侧导航 **插件** → 页面顶部 **插件商店**。需要额外扩展时，也可在 **插件管理** 中从本地文件夹、GitHub 或 GitCode 安装。
+
 ## 项目重点
 
 ### 1. 在各个 AI 软件之间方便迁移
@@ -93,7 +117,7 @@ HPort 的核心目标不是“导出几个文本文件”，而是把完整对�
 | 插件 | 主要能力 |
 |---|---|
 | Claude Code | 读取和写入 Claude Code 原生 JSONL |
-| Antigravity Native | 以原生 SQLite/protobuf 结构写入 Antigravity |
+| Antigravity Native | 通过插件写入 Antigravity 原生会话格式 |
 | TRAE | 读取 TRAE CN / TRAE 本地会话，只读和 handoff |
 | Cursor | 读取 Cursor Composer 会话，只读和 handoff |
 | Pi | 读取和写入 Pi 官方 JSONL 会话 |
