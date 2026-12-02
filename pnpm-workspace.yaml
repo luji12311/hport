@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+  - packages/adapters/*
+  - plugins/*
+allowBuilds:
+  electron: true
+  electron-winstaller: true
+  esbuild: true
+storeDir: .pnpm-store

@@ -1,0 +1,98 @@
+appId: com.harnessbridge.desktop
+productName: HPort
+copyright: Copyright © 2026 HarnessBridge
+icon: assets/icon.ico
+
+directories:
+  output: ../../release
+  buildResources: build
+
+files:
+  - dist/renderer/**/*
+  - dist/fallback/**/*
+  - dist/plugins/**/*
+  - dist-electron/**/*
+  - package.json
+  - '!**/*.map'
+  - '!node_modules/@harnessbridge/**/*'
+  - '!node_modules/zod/**/*'
+  - '!node_modules/fflate/**/*'
+  - '!node_modules/js-yaml/dist/**/*'
+  - '!node_modules/js-yaml/bin/**/*'
+  - '!node_modules/argparse/**/*'
+  - '!node_modules/**/*.d.ts'
+  - '!node_modules/**/test/**/*'
+  - '!node_modules/**/tests/**/*'
+  - '!node_modules/**/benchmarks/**/*'
+  - '!node_modules/**/*.tmp.*'
+  - '!dist-electron/main/CoreClient.js'
+  - '!dist-electron/main/plugins.js'
+  - '!dist-electron/main/RedactedSourceAdapter.js'
+  - '!dist-electron/main/antigravity-runtime.js'
+  - '!dist-electron/main/migration-verification.js'
+  - '!dist-electron/shared/types.js'
+
+extraFiles:
+  - from: build/launcher/HarnessBridgeLauncher.exe
+    to: HarnessBridge-Launcher.exe
+
+extraResources:
+  - from: build/version.json
+    to: build-info.json
+
+asar: true
+npmRebuild: false
+electronLanguages:
+  - en-US
+  - zh-CN
+
+publish:
+  - provider: generic
+    url: ${env.HARNESSBRIDGE_UPDATE_URL}
+    channel: ${env.HARNESSBRIDGE_UPDATE_CHANNEL}
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  signtoolOptions:
+    signingHashAlgorithms:
+      - sha256
+    rfc3161TimeStampServer: http://timestamp.digicert.com
+  verifyUpdateCodeSignature: true
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: HPort
+  artifactName: ${productName}-Setup-${version}-${arch}.${ext}
+
+portable:
+  requestExecutionLevel: user
+  artifactName: ${productName}-Portable-${version}-${arch}.${ext}
+
+mac:
+  category: public.app-category.productivity
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+
+linux:
+  category: Development
+  target:
+    - target: AppImage
+      arch:
+        - x64

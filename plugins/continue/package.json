@@ -1,0 +1,30 @@
+{
+  "name": "@harnessbridge/plugin-continue",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "plugin.json", "README.md", "REPORT.md"],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "node ./build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "verify": "node ./scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@harnessbridge/plugin-sdk": "workspace:*",
+    "@harnessbridge/protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}

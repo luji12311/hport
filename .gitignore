@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+**/node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+**/dist/
+dist-electron/
+**/dist-electron/
+build/launcher/
+apps/desktop/build/version.json
+apps/desktop/scripts/launcher/BuildVersion.g.cs
+**/bin/
+**/obj/
+coverage/
+out/
+release/
+
+# Local data and secrets
+_scratch/
+.harnessbridge/
+**/.harnessbridge/
+.data/
+.data-*/
+.tmp-*/
+.safe-staging-*
+*.log
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.hcp
+*.zip
+*.exe
+*.dll
+*.pdb
+*.user
+*.suo
+.env
+.env.*
+!.env.example
+
+# Internal reports and local notes
+docs/implementation/
+docs/superpowers/
+docs/design/
+**/REPORT.md
+**/reports/
+AGENTS.md
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+test-results/
+playwright-report/
+*.tsbuildinfo

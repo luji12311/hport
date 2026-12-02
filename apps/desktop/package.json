@@ -1,0 +1,47 @@
+{
+  "name": "@harnessbridge/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HPort Electron desktop shell",
+  "author": "HarnessBridge contributors",
+  "packageManager": "pnpm@11.15.1",
+  "main": "dist-electron/main/main.js",
+  "scripts": {
+    "dev": "npm run build:core && node ../../scripts/build-plugin-store.mjs && concurrently -k -n renderer,tsc,electron -c magenta,yellow,green \"npm --prefix ../renderer run dev\" \"tsc -p tsconfig.node.json --watch --preserveWatchOutput\" \"wait-on dist-electron/main/main.js && wait-on tcp:localhost:5173 && cross-env HARNESSBRIDGE_RENDERER_URL=http://localhost:5173 electron dist-electron/main/main.js\"",
+    "build": "npm run typecheck && tsc -p tsconfig.node.json && npm run build:core && npm --prefix ../renderer run build && vite build --config vite.config.ts && node scripts/copy-renderer.mjs && node ../../scripts/build-plugin-store.mjs",
+    "build:core": "esbuild src/main/CoreClient.ts --bundle --platform=node --format=cjs --outfile=dist-electron/main/CoreClient.bundle.cjs --external:electron && esbuild ../../packages/plugin-sdk/src/worker.ts --bundle --platform=node --format=cjs --outfile=dist-electron/main/plugin-worker.bundle.cjs",
+    "test": "vitest run --root ../.. apps/desktop/test",
+    "start": "cross-env HARNESSBRIDGE_RENDERER_MODE=file electron dist-electron/main/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "build:launcher": "pwsh -NoProfile -File scripts/build-launcher.ps1",
+    "pack": "npm run build && npm run build:launcher && node ../../scripts/package.mjs --dir",
+    "dist": "npm run build && npm run build:launcher && node ../../scripts/package.mjs",
+    "package:smoke": "npm run dist && node ../../scripts/package-smoke.mjs"
+  },
+  "dependencies": {
+    "@harnessbridge/core": "workspace:*",
+    "@harnessbridge/protocol": "workspace:*",
+    "@harnessbridge/plugin-sdk": "workspace:*",
+    "@harnessbridge/adapter-claude-code": "workspace:*",
+    "@harnessbridge/adapter-codex": "workspace:*",
+    "@harnessbridge/adapter-dsh": "workspace:*",
+    "@harnessbridge/adapter-antigravity": "workspace:*",
+    "@harnessbridge/adapter-alma": "workspace:*",
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "@harnessbridge/renderer": "workspace:*",
+    "@types/node": "^22.10.0",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "37.10.3",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.3",
+    "wait-on": "^8.0.3"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

@@ -1,0 +1,132 @@
+.plugins-page .plugin-settings,
+.plugins-page .plugin-store {
+  width: 100%;
+}
+
+.plugin-store-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  padding: 16px;
+}
+
+.plugin-store-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--radius-md);
+  background: var(--app-surface);
+}
+
+.plugin-store-card-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.plugin-store-card-body p {
+  margin: 6px 0 0;
+  color: var(--app-muted);
+  font-size: var(--text-caption);
+  line-height: 1.5;
+}
+
+.plugin-install-panel {
+  display: grid;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--app-border);
+  background: var(--app-bg);
+}
+
+.plugin-install-tabs {
+  display: inline-flex;
+  width: fit-content;
+  padding: 3px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--radius-md);
+  background: var(--app-bg);
+}
+
+.plugin-install-tabs button {
+  min-width: 92px;
+  min-height: 28px;
+  padding: 5px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--app-muted);
+  background: transparent;
+  font-size: var(--text-caption);
+}
+
+.plugin-install-tabs button.is-active {
+  color: var(--app-text);
+  background: var(--app-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.plugin-github-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.plugin-github-field span {
+  flex-shrink: 0;
+  color: var(--app-muted);
+  font-size: var(--text-caption);
+}
+
+.plugin-github-field input {
+  min-width: 0;
+  flex: 1;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-md);
+  color: var(--app-text);
+  background: var(--input-bg);
+}
+
+.plugin-install-help {
+  margin: 0;
+  color: var(--app-faint);
+  font-size: var(--text-caption);
+}
+
+@media (max-width: 720px) {
+  .plugins-page .plugin-settings-head {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .plugins-page .plugin-header-actions {
+    width: 100%;
+  }
+
+  .plugins-page .plugin-header-actions .button {
+    flex: 1;
+  }
+
+  .plugins-page .plugin-directory-bar {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .plugins-page .plugin-directory-bar > div {
+    flex-basis: calc(100% - 30px);
+  }
+
+  .plugins-page .plugin-directory-bar .button {
+    margin-left: 30px;
+  }
+
+  .plugins-page .plugin-row {
+    flex-wrap: wrap;
+  }
+
+  .plugins-page .plugin-toggle {
+    margin-left: 46px;
+  }
+}

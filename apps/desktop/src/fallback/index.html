@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-src 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HPort</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "HPort Sans", "Noto Sans SC", system-ui, sans-serif;
+        background: #0b0c10;
+        color: #f4f4f5;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+      }
+      main {
+        width: min(560px, calc(100vw - 48px));
+        padding: 40px;
+        border: 1px solid #343540;
+        border-radius: 16px;
+        background: #14151a;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 28px;
+      }
+      p {
+        margin: 8px 0;
+        color: #c6c7ce;
+        line-height: 1.7;
+      }
+      code {
+        color: #3ec6f0;
+        font-family: "HPort Mono", "Noto Sans SC", monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <main role="status" aria-live="polite">
+      <h1>HPort Desktop</h1>
+      <p>桌面壳已经启动，当前没有找到正式 renderer 构建产物。</p>
+      <p>请先运行 <code>pnpm --filter @harnessbridge/renderer build</code>，再重新启动桌面端。</p>
+      <p>开发模式会默认连接 <code>http://localhost:5173</code>。</p>
+    </main>
+  </body>
+</html>

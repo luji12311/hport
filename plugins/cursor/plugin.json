@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "com.harnessbridge.plugin.cursor",
+  "version": "0.1.0",
+  "apiVersion": "1.0",
+  "irVersions": ["1.0"],
+  "name": { "zh-CN": "Cursor 只读会话", "en": "Cursor Read-only Sessions" },
+  "description": {
+    "zh-CN": "发现并读取 Cursor 3.31.15 全局 Composer 会话；原生写入保持 handoff-only",
+    "en": "Discover and read Cursor 3.31.15 global Composer sessions with handoff-only native write boundaries"
+  },
+  "publisher": { "id": "harnessbridge", "name": "HarnessBridge" },
+  "entrypoints": {
+    "windows": ["node", "dist/index.js"],
+    "linux": ["node", "dist/index.js"],
+    "macos": ["node", "dist/index.js"]
+  },
+  "transport": "stdio-jsonrpc",
+  "capabilities": [
+    "discover",
+    "read",
+    "verify",
+    "resume.handoff",
+    "tool.calls",
+    "tool.results",
+    "reasoning.plaintext",
+    "reasoning.opaque",
+    "images.reference",
+    "artifacts",
+    "timestamps.message",
+    "timestamps.event",
+    "usage.tokens",
+    "lineage",
+    "handoff.markdown",
+    "handoff.prompt",
+    "source_fingerprint"
+  ],
+  "permissions": ["session.discover", "session.read", "asset.read", "fs.read", "env.read"],
+  "limits": {
+    "maxRpcFrameBytes": 16777216,
+    "maxSessionBytes": 536870912,
+    "maxAssetBytes": 104857600,
+    "maxAssetsPerSession": 10000,
+    "maxEntriesPerRead": 100000,
+    "operationTimeoutMs": 300000,
+    "maxConcurrentOperations": 2
+  },
+  "compatibility": {
+    "core": ">=0.1.0",
+    "harnessVersions": [">=3.31.15"],
+    "testedHarnessVersions": ["3.31.15"]
+  },
+  "handoff": { "markdown": true, "prompt": true, "referenceFile": false, "maxInlineBytes": 32768 },
+  "extensions": {
+    "storageRoots": [
+      "%APPDATA%/Cursor/User",
+      "~/Library/Application Support/Cursor/User",
+      "~/.config/Cursor/User",
+      "~/.cursor",
+      "$CURSOR_USER_DIR",
+      "$CURSOR_STORE_ROOT"
+    ],
+    "format": "cursor-composer-global-state.vscdb",
+    "nativeWrite": "unsupported",
+    "readOnly": true,
+    "harnessKind": "ide",
+    "parserProfiles": [
+      {
+        "id": "cursor-composer-global-v1",
+        "version": 1,
+        "verification": "local-verified",
+        "testedCursorVersion": "3.31.15",
+        "composerSchemaVersions": [18],
+        "bubbleSchemaVersions": [3],
+        "orderSources": ["fullConversationHeadersOnly", "composerConvHeaders", "headerLog", "bubbleId-prefix-fallback"]
+      }
+    ],
+    "runtime": {
+      "env": ["CURSOR_USER_DIR", "CURSOR_STORE_ROOT", "CURSOR_INSTALL_DIR", "CURSOR_EXECUTABLE", "CURSOR_VERSION"],
+      "fs": {
+        "read": [
+          "~/AppData/Roaming/Cursor/User",
+          "~/Library/Application Support/Cursor/User",
+          "~/.config/Cursor/User",
+          "~/.cursor",
+          "~/AppData/Local/Programs/Cursor",
+          "~/AppData/Local/Cursor",
+          "/Applications/Cursor.app/Contents/Resources/app",
+          "/usr/share/cursor/resources/app",
+          "$CURSOR_USER_DIR",
+          "$CURSOR_STORE_ROOT",
+          "$CURSOR_INSTALL_DIR"
+        ],
+        "write": []
+      }
+    }
+  }
+}

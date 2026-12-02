@@ -1,0 +1,44 @@
+{
+  "name": "@harnessbridge/cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HarnessBridge HCP-1 command line and MCP stdio interface",
+  "type": "module",
+  "bin": {
+    "hcp": "dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@harnessbridge/adapter-claude-code": "workspace:*",
+    "@harnessbridge/adapter-codex": "workspace:*",
+    "@harnessbridge/adapter-dsh": "workspace:*",
+    "@harnessbridge/adapter-antigravity": "workspace:*",
+    "@harnessbridge/adapter-alma": "workspace:*",
+    "@harnessbridge/core": "workspace:*",
+    "@harnessbridge/plugin-sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

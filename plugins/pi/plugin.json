@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "com.harnessbridge.plugin.pi",
+  "version": "0.2.0",
+  "apiVersion": "1.0",
+  "irVersions": ["1.0"],
+  "name": { "zh-CN": "Pi 原生会话", "en": "Pi Native Sessions" },
+  "description": {
+    "zh-CN": "发现、读取并以官方 Pi v3 JSONL schema 原子写入可恢复会话，支持 manifest、journal 与精确回滚",
+    "en": "Discover, read, and atomically write resumable sessions using the official Pi v3 JSONL schema with manifests, journals, and exact rollback"
+  },
+  "publisher": { "id": "harnessbridge", "name": "HarnessBridge" },
+  "entrypoints": {
+    "windows": ["node", "dist/index.js"],
+    "linux": ["node", "dist/index.js"],
+    "macos": ["node", "dist/index.js"]
+  },
+  "transport": "stdio-jsonrpc",
+  "capabilities": [
+    "discover",
+    "read",
+    "write",
+    "verify",
+    "resume.native",
+    "resume.handoff",
+    "branching",
+    "tool.calls",
+    "tool.results",
+    "reasoning.plaintext",
+    "reasoning.opaque",
+    "images.inline",
+    "timestamps.message",
+    "timestamps.event",
+    "usage.tokens",
+    "compaction",
+    "lineage",
+    "handoff.markdown",
+    "handoff.prompt",
+    "atomic_write",
+    "source_fingerprint"
+  ],
+  "permissions": ["session.discover", "session.read", "session.write", "fs.read", "fs.write", "env.read"],
+  "limits": {
+    "maxRpcFrameBytes": 16777216,
+    "maxSessionBytes": 536870912,
+    "maxAssetBytes": 104857600,
+    "maxAssetsPerSession": 10000,
+    "maxEntriesPerRead": 100000,
+    "operationTimeoutMs": 300000,
+    "maxConcurrentOperations": 2
+  },
+  "compatibility": {
+    "core": ">=0.1.0",
+    "harnessVersions": [">=0.73.1"],
+    "testedHarnessVersions": ["1.7.0"]
+  },
+  "handoff": { "markdown": true, "prompt": true, "referenceFile": false, "maxInlineBytes": 32768 },
+  "extensions": {
+    "storageRoots": ["~/.pi/agent/sessions"],
+    "format": ["pi-session-jsonl-v1", "pi-session-jsonl-v2", "pi-session-jsonl-v3"],
+    "nativeWrite": "official-jsonl-v3-atomic",
+    "readOnly": false,
+    "official": {
+      "repository": "https://github.com/earendil-works/pi",
+      "package": "@earendil-works/pi-coding-agent",
+      "documentation": "https://docs.pi.dev/latest",
+      "sessionFormat": "https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/docs/session-format.md"
+    },
+    "parserProfiles": [
+      { "id": "pi-session-jsonl-v1", "version": 1, "verification": "schema-verified" },
+      { "id": "pi-session-jsonl-v2", "version": 2, "verification": "schema-verified" },
+      { "id": "pi-session-jsonl-v3", "version": 3, "verification": "local-verified" }
+    ],
+    "runtime": {
+      "env": ["PI_CODING_AGENT_SESSION_DIR", "PI_CODING_AGENT_DIR"],
+      "fs": {
+        "read": ["~/.pi/agent"],
+        "write": ["~/.pi/agent"]
+      }
+    }
+  },
+  "entrypoint": "./dist/index.js"
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "com.harnessbridge.plugin.trae",
+  "version": "0.1.0",
+  "apiVersion": "1.0",
+  "irVersions": ["1.0"],
+  "name": { "zh-CN": "TRAE 只读会话", "en": "TRAE Read-only Sessions" },
+  "description": {
+    "zh-CN": "发现并读取 TRAE CN / TRAE 本地会话；原生写入证据不足，提供明确只读降级",
+    "en": "Discover and read local TRAE CN / TRAE sessions with explicit read-only degradation where native write evidence is insufficient"
+  },
+  "publisher": { "id": "harnessbridge", "name": "HarnessBridge" },
+  "entrypoints": {
+    "windows": ["node", "dist/index.js"],
+    "linux": ["node", "dist/index.js"],
+    "macos": ["node", "dist/index.js"]
+  },
+  "transport": "stdio-jsonrpc",
+  "capabilities": [
+    "discover",
+    "read",
+    "verify",
+    "resume.handoff",
+    "tool.calls",
+    "reasoning.plaintext",
+    "timestamps.message",
+    "handoff.markdown",
+    "handoff.prompt",
+    "source_fingerprint"
+  ],
+  "permissions": ["session.discover", "session.read", "fs.read", "fs.write", "env.read"],
+  "limits": {
+    "maxRpcFrameBytes": 16777216,
+    "maxSessionBytes": 536870912,
+    "maxAssetBytes": 104857600,
+    "maxAssetsPerSession": 10000,
+    "maxEntriesPerRead": 100000,
+    "operationTimeoutMs": 300000,
+    "maxConcurrentOperations": 2
+  },
+  "compatibility": {
+    "core": ">=0.1.0",
+    "harnessVersions": [">=3.0.0"],
+    "testedHarnessVersions": ["3.4.24"]
+  },
+  "handoff": { "markdown": true, "prompt": true, "referenceFile": false, "maxInlineBytes": 32768 },
+  "extensions": {
+    "storageRoots": [
+      "%APPDATA%/Trae CN",
+      "%APPDATA%/Trae",
+      "%LOCALAPPDATA%/Trae CN",
+      "~/Library/Application Support/Trae CN"
+    ],
+    "format": ["state.vscdb+memento", "sqlite-native-decrypted"],
+    "nativeWrite": "unsupported",
+    "readOnly": true,
+    "harnessKind": "ide",
+    "parserProfiles": [
+      { "id": "trae-cn-memento-v1", "version": 1, "verification": "local-verified" },
+      { "id": "trae-cn-native-sqlite-v1", "version": 1, "verification": "schema-verified" }
+    ],
+    "runtime": {
+      "env": ["TRAE_DECRYPTED_DB", "TRAE_SQLCIPHER_KEY"],
+      "fs": {
+        "read": [
+          "~/AppData/Roaming/Trae CN",
+          "~/AppData/Roaming/Trae",
+          "~/AppData/Local/Trae CN",
+          "~/Library/Application Support/Trae CN"
+        ],
+        "write": [".harnessbridge"]
+      }
+    }
+  },
+  "entrypoint": "./dist/index.js"
+}

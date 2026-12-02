@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "plugins": [
+    {
+      "id": "com.harnessbridge.plugin.claude-code",
+      "name": "Claude Code",
+      "description": "Read and migrate Claude Code local sessions.",
+      "icon": "./tools/claude-code.svg",
+      "directory": "claude-code",
+      "version": "0.1.0"
+    },
+    {
+      "id": "com.harnessbridge.plugin.antigravity-native",
+      "name": "Antigravity",
+      "description": "Native SQLite adapter for Antigravity conversations.",
+      "icon": "./tools/antigravity.png",
+      "directory": "antigravity-native",
+      "version": "0.1.0"
+    },
+    {
+      "id": "com.harnessbridge.plugin.trae",
+      "name": "TRAE",
+      "description": "Read TRAE CN native sessions with automatic SQLCipher decryption.",
+      "icon": "./tools/trae.png",
+      "directory": "trae",
+      "version": "0.1.0"
+    },
+    {
+      "id": "com.harnessbridge.plugin.cursor",
+      "name": "Cursor",
+      "description": "Read Cursor composer and bubble history from globalStorage.",
+      "icon": "./tools/cursor.png",
+      "directory": "cursor",
+      "version": "0.1.0"
+    },
+    {
+      "id": "com.harnessbridge.plugin.pi",
+      "name": "Pi",
+      "description": "Native read/write adapter for Pi coding-agent sessions.",
+      "icon": "./tools/pi.svg",
+      "directory": "pi",
+      "version": "0.1.0"
+    },
+    {
+      "id": "com.harnessbridge.plugin.workbuddy",
+      "name": "WorkBuddy",
+      "description": "Native WorkBuddy SQLite and JSONL session adapter.",
+      "icon": "./tools/workbuddy.svg",
+      "directory": "workbuddy",
+      "version": "0.2.0"
+    },
+    {
+      "id": "com.harnessbridge.plugin.qwen-code",
+      "name": "Qwen Code",
+      "description": "Read Qwen Code chat and preview transcript formats.",
+      "icon": "./tools/qwen-code.png",
+      "directory": "qwen-code",
+      "version": "0.1.0"
+    },
+    {
+      "id": "com.harnessbridge.plugin.opencode",
+      "name": "OpenCode",
+      "description": "Read OpenCode v1/v2 SQLite and write through official CLI import.",
+      "icon": "./tools/opencode.png",
+      "directory": "opencode",
+      "version": "0.1.0"
+    },
+    {
+      "id": "com.harnessbridge.plugin.aider",
+      "name": "Aider",
+      "description": "Read and restore Aider Markdown chat history.",
+      "icon": "./tools/aider.png",
+      "directory": "aider",
+      "version": "0.1.0"
+    },
+    {
+      "id": "com.harnessbridge.plugin.continue",
+      "name": "Continue",
+      "description": "Read Continue CLI session JSON and index files.",
+      "icon": "./tools/continue.png",
+      "directory": "continue",
+      "version": "0.1.0"
+    }
+  ]
+}

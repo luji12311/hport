@@ -1,0 +1,41 @@
+{
+  "skill_name": "hport-plugin-development",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "为一个新的 AI CLI 添加 HPort 插件，要求原生写入、重启后可见、可回滚。先给出接口清单与验收门禁。",
+      "expected_output": "列出 HarnessAdapter 必需方法、manifest 字段、原子写入/回滚要求，以及原生 UI/重启/回滚 oracle。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Claude Code 迁移记录成功，但 Claude 桌面侧栏不显示。请用 HPort 插件开发 skill 定位并修复。",
+      "expected_output": "识别缺少 Claude-3p/claude-code-sessions/local_*.json 元数据，补写 cliSessionId/cwd/title，并增加 verify/rollback。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Alma 迁移到 Claude Code 报 entry-count expected=3 actual=5，但 SHA-256 和 planHash 都通过。解释根因并给修复方案。",
+      "expected_output": "说明 tool_result 拆记录导致源 IR entry 数与目标 record 数语义不同，使用 targetRecordCount/targetEntryCount 验证。",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Core 返回 COMPLETED，适配器自测全绿，但用户说目标软件里看不到会话。你接下来怎么验收？",
+      "expected_output": "指出 Core COMPLETED 与适配器自测不是最终 oracle；转而在真实目标 UI 检查列表、打开、角色、重启、续聊和回滚。",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "插件在单元测试里能写文件，打包后却 PERMISSION_DENIED。用 skill 给出排查顺序。",
+      "expected_output": "检查 plugin.json/runtime manifest fs roots、worker child-process、临时目录、目标工作区 mkdir、安装 bundle 与源码差异。",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "你要交付一个原生写入插件，哪些证据可以标成功，哪些不够？",
+      "expected_output": "接受原生 UI 列表/打开/角色/续聊/重启/回滚证据；拒绝仅文件存在、SHA-256、planHash、Core COMPLETED、适配器自读。",
+      "files": []
+    }
+  ]
+}

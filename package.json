@@ -1,0 +1,32 @@
+{
+  "name": "harness-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Universal AI Harness conversation migration workbench",
+  "packageManager": "pnpm@11.15.1",
+  "scripts": {
+    "dev": "corepack pnpm --filter @harnessbridge/desktop dev",
+    "build": "corepack pnpm -r --workspace-concurrency=1 build",
+    "typecheck": "corepack pnpm -r --if-present typecheck",
+    "test": "corepack pnpm -r --if-present test -- --testTimeout=20000",
+    "lint": "eslint scripts apps/desktop/scripts apps/renderer/vite.config.ts apps/desktop/vite.config.ts eslint.config.mjs --max-warnings=0",
+    "lint:fix": "eslint scripts apps/desktop/scripts apps/renderer/vite.config.ts apps/desktop/vite.config.ts eslint.config.mjs --fix",
+    "version:check": "node scripts/inject-version.mjs --check",
+    "version:set": "node scripts/inject-version.mjs --set",
+    "privacy:scan": "node scripts/privacy-scan.mjs",
+    "sbom:generate": "node scripts/generate-sbom.mjs",
+    "dist": "corepack pnpm --filter @harnessbridge/desktop dist",
+    "package:smoke": "corepack pnpm --filter @harnessbridge/desktop dist && node scripts/package-smoke.mjs",
+    "release:manifest": "node scripts/generate-release-manifest.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "eslint": "^10.16.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

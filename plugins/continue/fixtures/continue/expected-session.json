@@ -1,0 +1,91 @@
+{
+  "sessionId": "continue-fixture-import-001",
+  "title": "Continue fixture source",
+  "workspaceDirectory": "E:\\fixture\\continue-project",
+  "history": [
+    {
+      "message": {
+        "role": "user",
+        "content": "Inspect the Continue storage contract"
+      },
+      "contextItems": [
+        {
+          "id": { "providerTitle": "fixture", "itemId": "ctx-1" },
+          "name": "spec.md",
+          "description": "Fixture context",
+          "content": "official schema"
+        }
+      ],
+      "editorState": "Inspect the Continue storage contract"
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "I will preserve roles and tool state.",
+        "toolCalls": [
+          {
+            "id": "call-1",
+            "type": "function",
+            "function": {
+              "name": "read_file",
+              "arguments": "{\"path\":\"spec.md\"}"
+            }
+          }
+        ],
+        "usage": {
+          "promptTokens": 12,
+          "completionTokens": 8,
+          "promptTokensDetails": { "cachedTokens": 3, "cacheWriteTokens": 1 },
+          "completionTokensDetails": { "reasoningTokens": 2 }
+        }
+      },
+      "contextItems": [],
+      "toolCallStates": [
+        {
+          "toolCallId": "call-1",
+          "toolCall": {
+            "id": "call-1",
+            "type": "function",
+            "function": {
+              "name": "read_file",
+              "arguments": "{\"path\":\"spec.md\"}"
+            }
+          },
+          "status": "done",
+          "parsedArgs": { "path": "spec.md" },
+          "output": [
+            {
+              "content": "official schema",
+              "name": "Tool Result: read_file",
+              "description": "Tool execution result"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message": {
+        "role": "user",
+        "content": "Now summarize."
+      },
+      "contextItems": [],
+      "editorState": "Now summarize."
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "Roles remain distinct."
+      },
+      "contextItems": []
+    }
+  ],
+  "mode": "chat",
+  "chatModelTitle": "Fixture Model",
+  "usage": {
+    "totalCost": 0.01,
+    "promptTokens": 12,
+    "completionTokens": 8,
+    "promptTokensDetails": { "cachedTokens": 3, "cacheWriteTokens": 1 },
+    "completionTokensDetails": { "reasoningTokens": 2 }
+  }
+}

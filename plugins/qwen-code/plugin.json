@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "com.harnessbridge.plugin.qwen-code",
+  "version": "0.1.0",
+  "apiVersion": "1.0",
+  "irVersions": ["1.0"],
+  "name": { "zh-CN": "Qwen Code 只读会话", "en": "Qwen Code Read-only Sessions" },
+  "description": {
+    "zh-CN": "发现并读取 Qwen Code 官方 JSONL 会话；原生写入缺少 UI/RPC oracle，提供明确只读与 handoff 降级",
+    "en": "Discover and read official Qwen Code JSONL sessions with explicit read-only and handoff degradation where native write oracles are unavailable"
+  },
+  "publisher": { "id": "harnessbridge", "name": "HarnessBridge" },
+  "entrypoints": {
+    "windows": ["node", "dist/index.js"],
+    "linux": ["node", "dist/index.js"],
+    "macos": ["node", "dist/index.js"]
+  },
+  "transport": "stdio-jsonrpc",
+  "capabilities": [
+    "discover",
+    "read",
+    "verify",
+    "resume.handoff",
+    "tool.calls",
+    "tool.results",
+    "reasoning.plaintext",
+    "reasoning.opaque",
+    "images.inline",
+    "images.reference",
+    "artifacts",
+    "timestamps.message",
+    "timestamps.event",
+    "usage.tokens",
+    "lineage",
+    "handoff.markdown",
+    "handoff.prompt",
+    "source_fingerprint"
+  ],
+  "permissions": ["session.discover", "session.read", "asset.read", "fs.read", "env.read"],
+  "limits": {
+    "maxRpcFrameBytes": 16777216,
+    "maxSessionBytes": 536870912,
+    "maxAssetBytes": 104857600,
+    "maxAssetsPerSession": 10000,
+    "maxEntriesPerRead": 100000,
+    "operationTimeoutMs": 300000,
+    "maxConcurrentOperations": 2
+  },
+  "compatibility": {
+    "core": ">=0.1.0",
+    "harnessVersions": [">=0.1.0"],
+    "testedHarnessVersions": ["0.29.1", "1.0.0-preview"]
+  },
+  "handoff": { "markdown": true, "prompt": true, "referenceFile": false, "maxInlineBytes": 32768 },
+  "extensions": {
+    "storageRoots": ["~/.qwen", "$QWEN_HOME", "$QWEN_RUNTIME_DIR", "$QWEN_CONFIG_DIR", "$QWEN_CLI_HOME"],
+    "format": ["qwen-code-chat-jsonl-v1", "qwen-code-transcript-jsonl-v1"],
+    "nativeWrite": "unsupported",
+    "readOnly": true,
+    "official": {
+      "repository": "https://github.com/QwenLM/qwen-code",
+      "commit": "fa32a726f0e94d01f68460358e2805f3bedb14fc",
+      "package": "@qwen-code/qwen-code",
+      "documentation": "https://qwenlm.github.io/qwen-code-docs/en/users/overview"
+    },
+    "parserProfiles": [
+      { "id": "qwen-code-chat-v1", "version": 1, "verification": "official-source-verified", "layout": "projects/<sanitized-cwd>/chats/<session-id>.jsonl (0.29.1)" },
+      { "id": "qwen-code-transcript-v1", "version": 1, "verification": "official-source-verified", "layout": "projects/<sanitized-cwd>/<session-id>.jsonl (1.0 Preview and experimental harness)" }
+    ],
+    "runtime": {
+      "env": ["QWEN_RUNTIME_DIR", "QWEN_HOME", "QWEN_CONFIG_DIR", "QWEN_CLI_HOME", "QWEN_CONFIG_DIR_NAME", "HOME", "USERPROFILE"],
+      "fs": { "read": ["~/.qwen", "$QWEN_HOME", "$QWEN_RUNTIME_DIR", "$QWEN_CONFIG_DIR", "$QWEN_CLI_HOME"] }
+    }
+  }
+}

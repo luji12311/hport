@@ -1,0 +1,24 @@
+[
+  {
+    "sessionId": "continue-fixture-existing-000",
+    "title": "Existing Continue session",
+    "dateCreated": "1767225600000",
+    "workspaceDirectory": "E:\\fixture\\existing",
+    "messageCount": 7,
+    "custom": { "keep": true }
+  },
+  {
+    "session_id": "legacy-old-format",
+    "title": "Legacy index entry",
+    "dateCreated": "1767225500000",
+    "workspaceDirectory": "E:\\fixture\\legacy",
+    "messageCount": 1
+  },
+  {
+    "sessionId": "continue-fixture-source-001",
+    "title": "Continue fixture source",
+    "dateCreated": "1767225700000",
+    "workspaceDirectory": "E:\\fixture\\continue-project",
+    "messageCount": 2
+  }
+]

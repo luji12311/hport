@@ -1,0 +1,113 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows quality and package
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      HARNESSBRIDGE_UPDATE_URL: https://github.com/harnessbridge/harnessbridge/releases/latest/download
+      HARNESSBRIDGE_UPDATE_CHANNEL: latest
+      SIGNING_CERT_BASE64: ${{ secrets.CSC_LINK }}
+      SIGNING_CERT_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Enable Corepack and pin pnpm
+        shell: pwsh
+        run: |
+          corepack enable
+          corepack prepare pnpm@11.15.1 --activate
+          corepack pnpm --version
+
+      - name: Verify tag matches product version
+        run: node scripts/verify-release-tag.mjs
+
+      - name: Install with frozen lockfile
+        run: corepack pnpm install --frozen-lockfile
+
+      - name: Privacy scan
+        run: corepack pnpm privacy:scan
+
+      - name: Typecheck
+        run: corepack pnpm typecheck
+
+      - name: Test
+        run: corepack pnpm test
+
+      - name: Build
+        run: corepack pnpm build
+
+      - name: Import signing certificate from CI secret
+        if: ${{ env.SIGNING_CERT_BASE64 != '' }}
+        shell: pwsh
+        run: |
+          $certificatePath = Join-Path $env:RUNNER_TEMP "harnessbridge-signing.pfx"
+          [System.IO.File]::WriteAllBytes(
+            $certificatePath,
+            [Convert]::FromBase64String($env:SIGNING_CERT_BASE64)
+          )
+          "CSC_LINK=$certificatePath" >> $env:GITHUB_ENV
+          "CSC_KEY_PASSWORD=$env:SIGNING_CERT_PASSWORD" >> $env:GITHUB_ENV
+
+      - name: Package smoke
+        run: corepack pnpm package:smoke
+
+      - name: Lint engineering scripts
+        run: corepack pnpm lint
+
+      - name: Verify product versions
+        run: corepack pnpm version:check
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: harnessbridge-windows-${{ github.sha }}
+          path: release/
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Publish GitHub Release
+    if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download verified artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: harnessbridge-windows-${{ github.sha }}
+          path: release
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/*.exe
+            release/*.zip
+            release/latest.yml
+            release/*.blockmap
+            release/*.json
+            release/SHA256SUMS.txt
+          fail_on_unmatched_files: true
+          generate_release_notes: true

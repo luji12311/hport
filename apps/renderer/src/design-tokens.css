@@ -1,0 +1,440 @@
+/* HPort renderer design tokens
+ * Single source of truth for the desktop UI.
+ * Primitive -> semantic -> component, with light and dark appearances.
+ */
+
+@font-face {
+  font-family: "HPort Sans";
+  src: url("/fonts/NotoSansSC-HPort.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HPort Mono";
+  src: url("/fonts/DejaVuSansMono-HPort.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Primitive neutral */
+  --neutral-0: #ffffff;
+  --neutral-50: #f7f7f9;
+  --neutral-100: #f0f0f3;
+  --neutral-200: #e7e7eb;
+  --neutral-300: #d8d8de;
+  --neutral-400: #b8b8c0;
+  --neutral-500: #8e8e98;
+  --neutral-600: #66666f;
+  --neutral-700: #3a3a40;
+  --neutral-800: #2c2c30;
+  --neutral-900: #242426;
+  --neutral-950: #1c1c1e;
+  --neutral-1000: #18181a;
+
+  /* Primitive brand: restrained blue-teal */
+  --teal-300: #8ccfd6;
+  --teal-400: #69b7c7;
+  --teal-500: #4fa3b5;
+  --teal-600: #2f8395;
+  --teal-700: #0e6f7c;
+  --teal-800: #0a5b66;
+  --azure-300: #9cc2e7;
+  --azure-400: #79aed8;
+  --azure-500: #4f97c7;
+  --azure-600: #2f7fa8;
+  --azure-700: #1d5f83;
+  --azure-800: #174c69;
+  --slate-300: #b7c4d6;
+  --slate-400: #8fa6c8;
+  --slate-500: #6f89ad;
+  --slate-600: #4b6482;
+  --slate-200: #dce4ee;
+  --slate-100: #edf2f7;
+  --slate-50: #f3f6f9;
+
+  /* Primitive status */
+  --green-400: #4ade80;
+  --green-600: #15803d;
+  --amber-400: #fbbf24;
+  --amber-700: #b45309;
+  --red-400: #fb7185;
+  --red-700: #be123c;
+  --blue-400: #60a5fa;
+  --blue-700: #1d4ed8;
+
+  /* Semantic surfaces */
+  --bg-canvas: var(--neutral-950);
+  --bg-sidebar: var(--neutral-1000);
+  --bg-surface: var(--neutral-900);
+  --bg-elevated: var(--neutral-800);
+  --bg-hover: #303032;
+  --bg-active: color-mix(in srgb, var(--accent) 16%, var(--bg-sidebar));
+  --bg-selected: color-mix(in srgb, var(--accent) 12%, var(--bg-surface));
+  --bg-scrim: rgba(8, 8, 10, 0.62);
+  --bg-code: #161618;
+
+  /* Semantic borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.14);
+  --border-control: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.28);
+  --border-accent: color-mix(in srgb, var(--accent) 52%, transparent);
+  --border-selection: color-mix(in srgb, var(--accent) 38%, var(--border-default));
+
+  /* Semantic text */
+  --text-primary: #f5f5f7;
+  --text-secondary: #b8b8c0;
+  --text-tertiary: #9a9aa3;
+  --text-inverse: #18181a;
+  --text-on-accent: #071417;
+  --text-link: var(--accent);
+
+  /* Semantic brand and state */
+  --accent: var(--teal-400);
+  --accent-hover: var(--teal-300);
+  --accent-active: var(--teal-500);
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, var(--bg-surface));
+  --accent-foreground: var(--text-on-accent);
+
+  --secondary-accent: var(--slate-400);
+  --secondary-accent-hover: var(--slate-300);
+  --secondary-accent-soft: color-mix(in srgb, var(--secondary-accent) 14%, var(--bg-surface));
+  --secondary-accent-foreground: #0d1722;
+
+  --success: var(--green-400);
+  --success-soft: rgba(74, 222, 128, 0.13);
+  --warning: var(--amber-400);
+  --warning-soft: rgba(251, 191, 36, 0.13);
+  --danger: var(--red-400);
+  --danger-soft: rgba(251, 113, 133, 0.13);
+  --info: var(--blue-400);
+  --info-soft: rgba(96, 165, 250, 0.13);
+
+  /* Focus */
+  --focus-ring: var(--accent);
+  --focus-ring-offset: var(--bg-canvas);
+  --focus-ring-width: 2px;
+
+  /* Typography */
+  --font-sans: "HPort Sans", "Noto Sans SC", system-ui, sans-serif;
+  --font-display: "HPort Sans", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "HPort Mono", "Noto Sans SC", monospace;
+
+  --text-display: 30px;
+  --text-h1: 22px;
+  --text-h2: 17px;
+  --text-h3: 15px;
+  --text-body: 13px;
+  --text-small: 12px;
+  --text-caption: 11px;
+  --text-mono: 11px;
+
+  --leading-display: 38px;
+  --leading-h1: 28px;
+  --leading-h2: 24px;
+  --leading-h3: 20px;
+  --leading-body: 20px;
+  --leading-small: 18px;
+  --leading-caption: 16px;
+  --leading-mono: 18px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing: 4px half-step, 8px base rhythm */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --titlebar-height: 56px;
+  --statusbar-height: 28px;
+  --sidebar-width: 216px;
+  --sidebar-width-collapsed: 72px;
+  --session-list-width: 400px;
+  --inspector-width: 304px;
+  --content-max-width: 1240px;
+
+  /* Control sizes */
+  --control-sm: 28px;
+  --control-md: 32px;
+  --control-lg: 36px;
+  --control-xl: 40px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.24);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --shadow-xl: 0 28px 80px rgba(0, 0, 0, 0.4);
+
+  /* Motion */
+  --motion-instant: 80ms;
+  --motion-fast: 120ms;
+  --motion-normal: 180ms;
+  --motion-slow: 240ms;
+  --motion-slower: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Z-index */
+  --z-sticky: 20;
+  --z-dropdown: 1000;
+  --z-overlay: 1100;
+  --z-dialog: 1200;
+  --z-toast: 1400;
+  --z-command: 1500;
+
+  /* Component tokens */
+  --button-primary-bg: var(--accent);
+  --button-primary-bg-hover: var(--accent-hover);
+  --button-primary-bg-active: var(--accent-active);
+  --button-primary-fg: var(--accent-foreground);
+  --button-secondary-bg: var(--bg-surface);
+  --button-secondary-bg-hover: var(--bg-hover);
+  --button-secondary-bg-active: color-mix(in srgb, var(--text-primary) 7%, var(--bg-surface));
+  --button-secondary-fg: var(--text-primary);
+  --button-border: var(--border-control);
+  --button-ghost-bg: transparent;
+  --button-ghost-bg-hover: var(--bg-hover);
+  --button-danger-bg: var(--danger);
+  --button-danger-fg: #1a0509;
+
+  --input-bg: var(--bg-surface);
+  --input-bg-hover: var(--bg-elevated);
+  --input-border: var(--border-control);
+  --input-border-focus: var(--focus-ring);
+  --input-fg: var(--text-primary);
+  --input-placeholder: var(--text-tertiary);
+
+  --card-bg: var(--bg-surface);
+  --card-border: var(--border-subtle);
+  --card-radius: var(--radius-xl);
+  --card-padding: var(--space-5);
+  --card-shadow: var(--shadow-sm);
+
+  --badge-neutral-bg: var(--bg-hover);
+  --badge-neutral-fg: var(--text-secondary);
+  --badge-info-bg: var(--info-soft);
+  --badge-info-fg: var(--info);
+  --badge-success-bg: var(--success-soft);
+  --badge-success-fg: var(--success);
+  --badge-warning-bg: var(--warning-soft);
+  --badge-warning-fg: var(--warning);
+  --badge-danger-bg: var(--danger-soft);
+  --badge-danger-fg: var(--danger);
+
+  /* Switch and stepper */
+  --switch-width: 42px;
+  --switch-height: 24px;
+  --switch-thumb-size: 18px;
+  --switch-inset: 2px;
+  --switch-track-off: #4b4b52;
+  --switch-track-off-hover: #57575e;
+  --switch-track-on: var(--accent);
+  --switch-track-on-hover: var(--accent-hover);
+  --switch-thumb: #ffffff;
+  --switch-border: rgba(255, 255, 255, 0.16);
+  --switch-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --stepper-node-size: 28px;
+  --stepper-connector: var(--border-default);
+
+  --nav-item-active-bg: var(--bg-active);
+  --nav-item-active-fg: var(--text-primary);
+  --nav-item-fg: var(--text-secondary);
+  --nav-item-hover-bg: var(--bg-hover);
+
+  --table-header-bg: var(--bg-canvas);
+  --table-row-hover-bg: var(--bg-hover);
+  --table-row-selected-bg: var(--bg-selected);
+  --table-border: var(--border-subtle);
+
+  --code-bg: var(--bg-code);
+  --code-fg: var(--text-primary);
+  --code-border: var(--border-subtle);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-canvas: #f5f5f7;
+  --bg-sidebar: #ececef;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-hover: #e8e8ed;
+  --bg-active: color-mix(in srgb, var(--accent) 12%, #ffffff);
+  --bg-selected: color-mix(in srgb, var(--accent) 8%, #ffffff);
+  --bg-scrim: rgba(28, 28, 30, 0.32);
+  --bg-code: #f6f6f8;
+
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-default: rgba(0, 0, 0, 0.14);
+  --border-control: rgba(0, 0, 0, 0.18);
+  --border-strong: rgba(0, 0, 0, 0.28);
+  --border-accent: color-mix(in srgb, var(--accent) 48%, transparent);
+  --border-selection: color-mix(in srgb, var(--accent) 32%, var(--border-default));
+
+  --text-primary: #1d1d1f;
+  --text-secondary: #5f5f66;
+  --text-tertiary: #6b6b73;
+  --text-inverse: #fafafa;
+  --text-on-accent: #ffffff;
+  --text-link: var(--teal-700);
+
+  --accent: var(--teal-700);
+  --accent-hover: var(--teal-800);
+  --accent-active: #084c55;
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, #ffffff);
+  --accent-foreground: #ffffff;
+
+  --secondary-accent: var(--slate-600);
+  --secondary-accent-hover: #3d526b;
+  --secondary-accent-soft: var(--slate-50);
+  --secondary-accent-foreground: #ffffff;
+
+  --success: var(--green-600);
+  --success-soft: #dcfce7;
+  --warning: var(--amber-700);
+  --warning-soft: #fef3c7;
+  --danger: var(--red-700);
+  --danger-soft: #ffe4e6;
+  --info: var(--blue-700);
+  --info-soft: #dbeafe;
+
+  --focus-ring: var(--accent);
+  --focus-ring-offset: var(--bg-canvas);
+
+  --switch-track-off: #d1d1d6;
+  --switch-track-off-hover: #c4c4ca;
+  --switch-border: rgba(0, 0, 0, 0.14);
+  --switch-shadow: 0 1px 2px rgba(28, 28, 30, 0.18);
+  --stepper-connector: var(--border-default);
+
+  --shadow-sm: 0 1px 2px rgba(28, 28, 30, 0.06);
+  --shadow-md: 0 8px 24px rgba(28, 28, 30, 0.1);
+  --shadow-lg: 0 18px 48px rgba(28, 28, 30, 0.14);
+  --shadow-xl: 0 28px 80px rgba(28, 28, 30, 0.18);
+
+  --button-primary-bg: var(--accent);
+  --button-primary-bg-hover: var(--accent-hover);
+  --button-primary-bg-active: var(--accent-active);
+  --button-primary-fg: var(--accent-foreground);
+  --button-secondary-bg: #ffffff;
+  --button-secondary-bg-hover: var(--bg-hover);
+  --button-secondary-bg-active: #ececef;
+  --button-secondary-fg: var(--text-primary);
+  --button-border: var(--border-control);
+
+  --input-bg: #ffffff;
+  --input-bg-hover: #ffffff;
+  --input-border: var(--border-control);
+  --input-fg: var(--text-primary);
+  --input-placeholder: var(--text-tertiary);
+
+  --card-bg: #ffffff;
+  --card-border: rgba(0, 0, 0, 0.09);
+  --card-shadow: 0 1px 2px rgba(28, 28, 30, 0.05);
+
+  --badge-neutral-bg: #eeeef1;
+  --badge-neutral-fg: var(--text-secondary);
+  --badge-info-bg: var(--info-soft);
+  --badge-info-fg: var(--info);
+  --badge-success-bg: var(--success-soft);
+  --badge-success-fg: var(--success);
+  --badge-warning-bg: var(--warning-soft);
+  --badge-warning-fg: var(--warning);
+  --badge-danger-bg: var(--danger-soft);
+  --badge-danger-fg: var(--danger);
+
+  --nav-item-active-bg: var(--bg-active);
+  --nav-item-active-fg: var(--text-primary);
+  --nav-item-fg: var(--text-secondary);
+  --nav-item-hover-bg: var(--bg-hover);
+}
+
+/* Base */
+* { box-sizing: border-box; }
+
+html,
+body,
+#root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea { font: inherit; }
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--secondary-accent-soft);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --bg-canvas: Canvas;
+    --bg-sidebar: Canvas;
+    --bg-surface: Canvas;
+    --bg-elevated: Canvas;
+    --bg-hover: Highlight;
+    --text-primary: CanvasText;
+    --text-secondary: CanvasText;
+    --text-tertiary: CanvasText;
+    --border-subtle: GrayText;
+    --border-default: GrayText;
+    --border-control: ButtonText;
+    --focus-ring: Highlight;
+    --accent: Highlight;
+    --accent-foreground: HighlightText;
+  }
+}

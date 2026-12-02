@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cursor">
+  <rect width="64" height="64" rx="16" fill="#111113"/>
+  <path d="M32 10 52 20v24L32 54 12 44V20L32 10Z" fill="none" stroke="#F4F4F5" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="m12 20 20 10 20-10M32 30v24" fill="none" stroke="#F4F4F5" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="m22 15 20 10v10l-10 5-10-5V15Z" fill="#F4F4F5" fill-opacity=".16"/>
+</svg>

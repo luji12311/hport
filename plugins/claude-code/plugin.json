@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "com.harnessbridge.plugin.claude-code",
+  "version": "0.1.0",
+  "apiVersion": "1.0",
+  "irVersions": ["1.0"],
+  "name": { "zh-CN": "Claude Code", "en": "Claude Code" },
+  "description": {
+    "zh-CN": "读取和写入 Claude Code 原生 JSONL 会话",
+    "en": "Read and write Claude Code native JSONL sessions"
+  },
+  "publisher": { "id": "harnessbridge", "name": "HarnessBridge" },
+  "entrypoints": {
+    "windows": ["node", "dist/index.js"],
+    "linux": ["node", "dist/index.js"],
+    "macos": ["node", "dist/index.js"]
+  },
+  "transport": "stdio-jsonrpc",
+  "capabilities": [
+    "discover",
+    "read",
+    "write",
+    "verify",
+    "resume.native",
+    "tool.calls",
+    "tool.results",
+    "reasoning.plaintext",
+    "images.reference",
+    "artifacts",
+    "compaction",
+    "lineage",
+    "atomic_write",
+    "source_fingerprint"
+  ],
+  "permissions": ["session.discover", "session.read", "session.write", "asset.read", "asset.write", "fs.read", "fs.write"],
+  "limits": {
+    "maxRpcFrameBytes": 16777216,
+    "maxSessionBytes": 536870912,
+    "maxAssetBytes": 104857600,
+    "maxAssetsPerSession": 10000,
+    "maxEntriesPerRead": 100000,
+    "operationTimeoutMs": 300000,
+    "maxConcurrentOperations": 2
+  },
+  "compatibility": {
+    "core": ">=0.1.0",
+    "harnessVersions": [">=1.0.0"],
+    "testedHarnessVersions": ["2.1.275"]
+  },
+  "handoff": { "markdown": true, "prompt": true, "referenceFile": true, "maxInlineBytes": 32768 },
+  "extensions": {
+    "storageRoots": ["~/.claude/projects"],
+    "format": "jsonl",
+    "runtime": {
+      "fs": {
+        "read": ["~/.claude", "~/AppData/Local/Claude-3p/claude-code-sessions"],
+        "write": ["~/.claude", "~/AppData/Local/Claude-3p/claude-code-sessions"]
+      }
+    }
+  }
+}
