@@ -95,7 +95,7 @@ publish:
 默认值：
 
 ```text
-HARNESSBRIDGE_UPDATE_URL     = https://github.com/harnessbridge/harnessbridge/releases/latest/download
+HARNESSBRIDGE_UPDATE_URL     = https://github.com/luji12311/hport/releases/latest/download
 HARNESSBRIDGE_UPDATE_CHANNEL = latest
 ```
 
