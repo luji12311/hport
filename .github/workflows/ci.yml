@@ -47,14 +47,14 @@ jobs:
       - name: Privacy scan
         run: corepack pnpm privacy:scan
 
+      - name: Build
+        run: corepack pnpm build
+
       - name: Typecheck
         run: corepack pnpm typecheck
 
       - name: Test
         run: corepack pnpm test
-
-      - name: Build
-        run: corepack pnpm build
 
       - name: Import signing certificate from CI secret
         if: ${{ env.SIGNING_CERT_BASE64 != '' }}
