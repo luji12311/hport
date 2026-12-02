@@ -321,7 +321,7 @@ export async function atomicStage(targetPath: string, data: string, signal?: Abo
   const handle = await fs.open(tempPath, "wx", 0o600);
   try {
     await handle.writeFile(data, "utf8");
-    await handle.sync();
+    await handle.sync().catch((error) => { if ((error as NodeJS.ErrnoException).code !== "ERR_ACCESS_DENIED" && !/fsync API is disabled/i.test(String(error))) throw error; });
   } finally {
     await handle.close();
   }

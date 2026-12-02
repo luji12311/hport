@@ -170,7 +170,7 @@ export async function atomicStage(finalPath: string, data: string | Buffer): Pro
   await fs.mkdir(path.dirname(finalPath), { recursive: true });
   const tempPath = path.join(path.dirname(finalPath), `.${path.basename(finalPath)}.${process.pid}.${randomUUID()}.tmp`);
   const handle = await fs.open(tempPath, "wx");
-  try { await handle.writeFile(data); await handle.sync(); } finally { await handle.close(); }
+  try { await handle.writeFile(data); await handle.sync().catch((error) => { if ((error as NodeJS.ErrnoException).code !== "ERR_ACCESS_DENIED" && !/fsync API is disabled/i.test(String(error))) throw error; }); } finally { await handle.close(); }
   const buffer = Buffer.isBuffer(data) ? data : Buffer.from(data, "utf8");
   return { tempPath, sha256: sha256(buffer), size: buffer.length };
 }

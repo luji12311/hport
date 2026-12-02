@@ -260,7 +260,7 @@ export async function atomicStage(finalPath: string, data: string | Buffer, sign
   try {
     throwIfAborted(signal);
     await handle.writeFile(data);
-    await handle.sync();
+    await handle.sync().catch((error) => { if ((error as NodeJS.ErrnoException).code !== "ERR_ACCESS_DENIED" && !/fsync API is disabled/i.test(String(error))) throw error; });
     throwIfAborted(signal);
   } catch (error) {
     await handle.close().catch(() => undefined);
