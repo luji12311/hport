@@ -1,5 +1,7 @@
 # HPort
 
+
+<p align="center"><strong>中文</strong> | <a href="README.en.md">English</a></p>
 HPort 是一个本地优先的 AI 对话迁移工作台。它把不同 AI 工具中的会话读取为统一中间表示（IR），再按照目标工具的原生格式写入，并提供预检、备份、验证、审计和回滚。
 
 桌面端使用 Electron、React 和 TypeScript；迁移引擎与 Electron 解耦，桌面 GUI、CLI 和 MCP 共用同一个 HCP-1 Core。

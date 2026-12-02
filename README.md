@@ -1,201 +1,143 @@
 # HPort
 
-HPort is a local-first AI conversation migration app built with Electron, React, and TypeScript. It reads conversations from supported AI tools, converts them to the HCP-1 intermediate representation, and writes them into a target tool's native storage when that tool supports native writes.
 
-The desktop app, CLI, and MCP server share the same Core migration engine. HPort does not require an account or a cloud service to migrate conversations.
+<p align="center"><strong>中文</strong> | <a href="README.en.md">English</a></p>
+HPort 是一个本地优先的 AI 对话迁移工作台。它把不同 AI 工具中的会话读取为统一中间表示（IR），再按照目标工具的原生格式写入，并提供预检、备份、验证、审计和回滚。
 
-## What HPort does
+桌面端使用 Electron、React 和 TypeScript；迁移引擎与 Electron 解耦，桌面 GUI、CLI 和 MCP 共用同一个 HCP-1 Core。
 
-- Discovers local conversations across CLI, IDE, and desktop AI tools.
-- Reads source sessions into a normalized HCP-1 IR.
-- Plans migrations with capability checks, conflict policies, backups, and loss reporting.
-- Writes native target sessions through adapters.
-- Verifies target sessions by reading them back.
-- Rolls back failed or unwanted writes through adapter journals or compensating operations.
-- Exports and imports portable `.hcp` transfer packages.
-- Extends tool support through built-in and external HCP-1 plugins.
+## 功能概览
 
-Core supports four transfer modes:
-
-| Mode | Purpose |
+| 功能 | 说明 |
 |---|---|
-| `native` | Write the conversation into the target tool's native session store. |
-| `handoff` | Create a new target conversation from a portable task/context handoff. |
-| `resume` | Build a plan to continue the source conversation in its original tool. |
-| `archive` | Create a portable backup without writing a target session. |
+| 对话迁移 | 在来源工具和目标工具之间迁移一个或多个会话 |
+| 我的对话 | 搜索、预览、继续、归档或删除本地 AI 工具中的会话 |
+| 迁移记录 | 查看进行中、成功、部分失败、失败和已回滚的任务 |
+| 可移植迁移包 | 导出 `.hcp` 文件，在另一台设备上检查并导入 |
+| 插件商店 | 安装内置适配器，或从本地文件夹、GitHub、GitCode 安装第三方插件 |
+| 本地优先 | 会话读取、转换、写入、备份和审计均在本地完成 |
+| 安全迁移 | 源指纹、能力协商、原子发布、读回验证、journal 和回滚 |
+| 专业模式 | 能力矩阵、插件权限、运行日志、数据路径、协议调试和使用统计 |
 
-## Supported tools
+## 支持工具
 
-HPort ships with bundled adapters and a curated plugin store. Store plugins are installed from the app's **Plugins** page.
+### 内置适配器
 
-| Tool | Kind | Delivery | Native write |
-|---|---|---|---|
-| Claude Code | CLI | Bundled; store variant available | Yes |
-| Codex | CLI | Bundled | Yes |
-| DeepSeek Harness | Desktop | Bundled | Yes |
-| Antigravity | IDE | Bundled; Antigravity Native store variant available | Yes |
-| Alma | Desktop | Bundled | Yes |
-| TRAE | IDE | Store | Read-only |
-| Cursor | IDE | Store | Read-only |
-| Pi | CLI | Store | Yes |
-| WorkBuddy | IDE | Store | Yes |
-| Qwen Code | CLI | Store | Read-only |
-| OpenCode | CLI | Store | Yes |
-| Aider | CLI | Store | Yes |
-| Continue | CLI | Store | Yes |
+| 工具 | 类型 | 读取 | 写入 | 说明 |
+|---|---|---|---|---|
+| Claude Code | CLI | 是 | 是 | 原生 JSONL 会话，支持工具调用、压缩和分支信息 |
+| Codex | CLI | 是 | 是 | 原生 rollout JSONL/Zstd，支持会话索引标题 |
+| DeepSeek Harness | 桌面端 | 是 | 是 | V4 JSONL/Zstd，支持流式读取和摘要缓存 |
+| Antigravity | IDE | 是 | 通过插件 | 内置适配器负责发现、读取和 handoff；原生写入由 Antigravity Native 插件提供 |
+| Alma | 桌面端 | 是 | 是 | 原生 SQLite 会话，使用事务写入和补偿式回滚 |
+| Mock | 开发 | 是 | 是 | 用于协议、CLI 和自动化测试，不对应真实工具 |
 
-A development-only Mock adapter is also available for CLI tests and deterministic examples.
+具体能力以每个适配器的 Manifest 和目标工具版本为准。只读工具会明确降级为 handoff，不会伪装成原生写入成功。
 
-Native write availability depends on the adapter's declared capabilities, the installed tool version, runtime permissions, and the verification level achieved for the target format. Read-only adapters can still be used as sources and for handoff workflows.
+### 内置插件商店
 
-## Local-first privacy
+商店当前提供以下插件：
 
-Conversation migration runs on the local machine:
+| 插件 | 主要能力 |
+|---|---|
+| Claude Code | 读取和写入 Claude Code 原生 JSONL |
+| Antigravity Native | 以原生 SQLite/protobuf 结构写入 Antigravity |
+| TRAE | 读取 TRAE CN / TRAE 本地会话，只读和 handoff |
+| Cursor | 读取 Cursor Composer 会话，只读和 handoff |
+| Pi | 读取和写入 Pi 官方 JSONL 会话 |
+| WorkBuddy | 读取和写入 WorkBuddy SQLite + JSONL 会话 |
+| Qwen Code | 读取 Qwen Code JSONL，只读和 handoff |
+| OpenCode | 读取 OpenCode SQLite，通过官方 CLI import 写入 |
+| Aider | 读取和写入 Aider Markdown 历史 |
+| Continue | 读取和写入 Continue 会话 JSON 与索引 |
 
-- Source conversations are read from local tool storage.
-- Target writes go directly to local tool storage.
-- Operation state, audit records, backups, settings, plugin state, and discovery caches are stored locally.
-- The migration flow has no account system, cloud database, or conversation upload path.
-- Optional network use is limited to app update checks, GitHub/GitCode plugin installation, and capabilities explicitly granted to an external plugin.
-- Migration preflight can scan for common secrets, tokens, passwords, private keys, and internal URLs, then prompt, redact, or stop according to the selected policy.
-- The Electron renderer uses context isolation, a sandboxed preload boundary, disabled Node integration, a restrictive Content Security Policy, and denied permission requests.
+插件可以从本地文件夹、GitHub 或 GitCode 安装。安装器会递归查找仓库中的 `plugin.json`，因此一个仓库可以同时包含多个插件；每个插件会安装到独立子目录并分别启停。
 
-## CLI, MCP, and IDE-style tools
+## 迁移方式
 
-HPort has two related but distinct CLI concepts.
+| 界面用语 | 底层模式 | 含义 |
+|---|---|---|
+| 原工具续聊 | `resume` | 在来源工具中继续原会话 |
+| 完整迁移 | `native` | 写入目标工具的原生会话库 |
+| 上下文续聊 | `handoff` | 生成目标工具可接收的上下文或交接文件 |
+| 备份对话 | `archive` | 导出可移植对话包，用于备份和迁移 |
 
-### HPort's CLI and MCP server
+## 工作区与项目模型
 
-The `hcp` CLI and `hcp mcp --stdio` expose the same Core services used by the desktop app. The CLI defaults to a deterministic Mock adapter for development and automation. Use `--adapter core` or set `HCP_ADAPTER=core` to load the bundled real adapters.
+CLI 和 IDE 型工具都围绕工作区路径组织会话：
 
-```bash
-corepack pnpm --filter @harnessbridge/cli build
+- CLI 的 `discover --cwd` 和 `read --cwd` 用于按工作目录筛选或补充定位信息。
+- `plan` 会继承 IR 中的 `projectRef`、稳定项目键和来源路径。
+- IDE 型目标支持三种位置模式：复用源工作区、选择已有工作区、自定义目标目录。
+- 路径是跨客户端项目映射的主键；同名但不同路径视为不同项目。
+- 目标工作区不存在时，由适配器创建最小项目记录；复用已有工作区时保留其名称、图标和配置。
+- `.hcp` 导入支持 `--target-path` 和 `--map old=new`，用于跨设备路径重映射。
 
-# Mock workflow
-node apps/cli/dist/index.js plugins list --json
-node apps/cli/dist/index.js discover --plugin mock --json
-node apps/cli/dist/index.js read --plugin mock --session <native-id> --out session.ir.json --json
-node apps/cli/dist/index.js plan --source mock --target mock.target --input session.ir.json --dry-run --json
+## HCP-1 适配器接口
 
-# Real adapters
-node apps/cli/dist/index.js plugins list --adapter core --json
+HCP-1 定义语言无关的插件契约，包括 Manifest、统一 IR、stdio NDJSON JSON-RPC、能力与权限协商、迁移生命周期和错误模型。
 
-# MCP over stdio
-node apps/cli/dist/index.js mcp --adapter core --stdio
-```
-
-The MCP server exposes `hcp_discover`, `hcp_read`, `hcp_plan`, `hcp_apply`, `hcp_status`, `hcp_verify`, `hcp_rollback`, `hcp_resume`, and `hcp_cancel`.
-
-### CLI vs. IDE tool model
-
-Supported tools declare a kind of `cli`, `ide`, or `desktop`. This metadata does not create a second migration protocol: every tool uses the same HCP-1 adapter contract.
-
-The kind affects target-location behavior:
-
-- IDE tools are organized around workspaces and prefer an existing workspace or a custom workspace path.
-- CLI and desktop tools are organized around projects and prefer source-project reuse, an existing project, or a custom project path.
-- Read-only tools remain unavailable as native write targets.
-
-## HCP-1 adapter contract
-
-An HCP-1 adapter exports a `HarnessAdapter` object with a manifest and eight required methods:
+每个适配器实现 `HarnessAdapter`，必填方法包括：
 
 ```ts
-interface HarnessAdapter {
-  readonly manifest: AdapterManifest;
-
-  detect(ctx: PluginContext): Promise<HarnessDetection>;
-  listSessions(ctx: PluginContext, query?: SessionQuery): Promise<SessionPage>;
-  readSession(ctx: PluginContext, ref: SessionRef): Promise<ReadSessionResult>;
-  planWrite(ctx: PluginContext, input: PlanWriteInput): Promise<WritePlan>;
-  beginWrite(ctx: PluginContext, plan: WritePlan, options: BeginWriteOptions): Promise<WriteOperation>;
-  commitWrite(ctx: PluginContext, operation: WriteOperation, options?: CommitWriteOptions): Promise<WriteResult>;
-  verifySession(ctx: PluginContext, ref: SessionRef, expected?: { planHash?: string; sourceRevisionHash?: string }): Promise<VerificationReport>;
-  resumePlan(ctx: PluginContext, ref: SessionRef, options?: { mode?: "native" | "handoff" | "resume" | "archive"; dryRun?: boolean }): Promise<ResumePlan>;
-
-  rollbackWrite?(ctx: PluginContext, operation: WriteOperation): Promise<{ ok: boolean; operationId: string }>;
-  operationStatus?(ctx: PluginContext, operationId: string): Promise<OperationStatus>;
-  cancelOperation?(ctx: PluginContext, operationId: string): Promise<{ ok: boolean; operationId: string }>;
-  dispose?(): Promise<void> | void;
-}
+detect(ctx)
+listSessions(ctx, query?)
+readSession(ctx, ref)
+planWrite(ctx, input)
+beginWrite(ctx, plan, options)
+commitWrite(ctx, operation, options?)
+verifySession(ctx, ref, expected?)
+resumePlan(ctx, ref, options?)
 ```
 
-The manifest declares identity, API/IR versions, capabilities, permissions, limits, compatibility, entrypoints, handoff support, and optional integrity hashes. The full protocol is documented in [HCP-1](<docs/protocol/HCP-1.md>), and plugin packaging is covered in [Plugin development](<docs/plugins/README.md>).
+可选方法包括 `rollbackWrite`、`operationStatus`、`cancelOperation` 和 `dispose`。完整字段和状态机见 [HCP-1 协议](<docs/protocol/HCP-1.md>) 与 [设计文档](<docs/DESIGN.zh-CN.md>)。
 
-## Migration safety
+## 原子写入与回滚
 
-HPort uses a plan-based write lifecycle:
+HPort 将一次迁移拆成可恢复阶段：
 
-1. Read the source session and resolve its fingerprint.
-2. Generate a target write plan and a canonical plan hash.
-3. Create a source snapshot and, when applicable, a target baseline backup.
-4. Re-check the source fingerprint before writing.
-5. Stage target data and persist an adapter journal.
-6. Commit the target write.
-7. Read back and verify the target.
-8. Mark the operation complete, failed, rolled back, or `COMMIT_UNKNOWN`.
+1. 读取来源并计算源指纹。
+2. 生成迁移计划和目标写入计划。
+3. 创建来源快照或目标基线备份。
+4. `beginWrite` 写入 staging 和 journal。
+5. `commitWrite` 发布目标文件或提交数据库事务。
+6. `verifySession` 读回并校验内容、数量、工作区和来源修订。
+7. 失败时按 journal 回滚；提交结果不明确时进入 `COMMIT_UNKNOWN`，先复核再处理。
 
-Safety mechanisms include:
+文件型适配器通常使用“同目录临时文件 → 写入并 fsync → 校验 SHA-256 → rename 发布”。SQLite 型适配器使用事务或补偿式回滚。回滚只移除本次创建的会话和 sidecar；复用已有的工作区或项目时会保留。
 
-- Stable transfer keys and idempotency keys for retries.
-- Canonical plan hashes bound to source revision, target baseline, policy, and transformer version.
-- Source-change detection between planning and commit.
-- Atomic file replacement for file-based adapters.
-- SQLite transactions and compensating deletes for database-backed adapters.
-- Adapter journals for rollback and crash reconciliation.
-- Explicit `COMMIT_UNKNOWN` handling instead of assuming a failed commit.
-- Per-item batch results so successful conversations remain usable when another item fails.
+桌面端和 CLI 都要求显式确认写入或回滚。迁移结果会区分 `WRITTEN`、`LISTED`、`OPENABLE` 和 `RESUMABLE`，按实际验证等级展示。
 
-Rollback depth is adapter-dependent. File adapters generally restore backups or remove newly created files; database adapters generally delete records created by the operation while preserving reused workspaces or projects.
+## 本地优先与隐私
 
-## Plugins and the built-in store
+- 迁移 Core 不包含云同步，也不把会话内容上传到 HPort 服务。
+- 应用数据保存在本地用户数据目录，包括 SQLite 操作库、设置、迁移历史、发现缓存、插件状态和备份。
+- 来源会话默认只读；完整迁移创建目标副本，不删除来源内容。
+- 外部插件运行在独立子进程中，通过 stdio JSON-RPC 通信；主进程不直接导入第三方插件代码。
+- 插件运行时限制文件系统根目录、环境变量、网络主机、子进程、原生 addon、worker thread 和 inspector。
+- 迁移前可扫描私钥、API key、token、密码和内网地址，并选择提示、自动脱敏或停止。
+- 自动脱敏使用内存中的临时只读源，原会话保持不变。
+- 打包版会检查应用更新；从 GitHub 或 GitCode 安装插件时会访问对应仓库。上述网络行为与会话迁移 Core 分离。
 
-The **Plugins** page provides:
+## 性能与缓存
 
-- A bundled curated store generated from `plugins/registry.json`.
-- One-click installation of store adapters.
-- Local folder installation.
-- GitHub repository installation.
-- GitCode repository installation.
-- Multi-plugin repository installation.
-- Enable, disable, status, version, capability, and error views.
-- A shortcut to the local plugin directory.
+- 桌面端并发发现各工具会话，发现结果缓存 10 分钟，并持久化到本地 JSON。
+- 过期缓存先返回旧结果，再延迟刷新；单插件发现超过 8 秒时返回超时结果，其他插件与页面继续。
+- DSH 适配器维护文件级摘要缓存，以文件大小、修改时间、工作区指纹和适配器版本判断是否复用。
+- DSH 摘要扫描使用有限并发，标题缺失时读取原生标题索引兜底。
+- Core 缓存已读取的 IR，写入、回滚或批量任务结束后主动失效。
+- 批量迁移按用户设置的并发数处理，每条任务结束后清理 IR 缓存并触发垃圾回收。
+- `.hcp` 包对 IR 和资产执行 SHA-256 校验，并限制压缩包大小、解压大小和条目数量。
 
-Store artifacts are bundled with the application at build time; the store catalog is not a remote account service.
+## 快速开始
 
-External plugins install under `<userData>/harnessbridge/plugins`. Each plugin lives in its own directory and uses `plugin.json` as its HCP-1 manifest. The desktop entrypoint is resolved from `plugin.json.entrypoint` first, then `package.json.main`.
+### 环境要求
 
-Repository installs accept either a full URL or `owner/repo`, perform a shallow clone, and require Git. The installer recursively discovers `plugin.json` files up to five directory levels, skips repository/build directories, validates every discovered plugin, and installs all valid plugins from a multi-plugin repository.
+- Node.js 22.13 或更高版本；发布工程使用 Node.js 24。
+- pnpm 11.15.1。
+- 构建 Windows 启动器时需要 .NET 8 SDK。
 
-External adapters run in a child-process worker rather than in the Electron main process. The worker receives a sanitized environment, declared filesystem roots, capability/permission metadata, and structured progress/log messages. A crashed plugin is unregistered and disabled for the current session.
-
-## Performance and caching
-
-HPort separates fast discovery from full session reads:
-
-- Desktop discovery runs adapters in parallel and caches one in-flight promise per plugin.
-- Discovery results are cached for ten minutes and persisted locally for faster restarts.
-- Stale cached results are returned immediately while a refresh is scheduled.
-- Discovery calls have an eight-second desktop timeout.
-- Built-in discovery is capped at 2,000 sessions per plugin; external discovery is capped at 1,000.
-- Search and project-filtered queries call adapter listing APIs directly instead of relying solely on the discovery snapshot.
-- Core caches parsed IR documents in memory and invalidates entries before live source re-reads and after target writes or rollbacks.
-- Batch migration uses configurable concurrency, clears the IR cache after each item, yields to the event loop, and requests garbage collection when available.
-- SQLite indexes cover jobs, audits, operations, stable transfer keys, idempotency keys, backups, and session overrides.
-- The asset gateway supports content-addressed assets, chunked transfer, range reads, and SHA-256 verification.
-
-Cached discovery data is an index, not the source of truth. Migration planning and execution still resolve source fingerprints before native writes.
-
-## Quick start
-
-### Prerequisites
-
-- Node.js 22.13 or newer.
-- Corepack with pnpm 11.15.1.
-- Git for repository-based plugin installation.
-- Windows packaging additionally requires PowerShell and the .NET 8 SDK.
-
-### Install and run the desktop app
+### 安装与启动
 
 ```bash
 corepack enable
@@ -204,59 +146,78 @@ corepack pnpm install --frozen-lockfile
 corepack pnpm dev
 ```
 
-### Build and test
+### 构建与测试
 
 ```bash
-# Type-check every workspace package
+# 类型检查
 corepack pnpm typecheck
 
-# Run the test suites
+# 单元测试、集成测试和插件运行时测试
 corepack pnpm test
 
-# Lint engineering scripts and configuration
+# 工程脚本与配置检查
 corepack pnpm lint
 
-# Build all workspace packages serially
+# 构建全部 workspace 包
 corepack pnpm build
 
-# Build only the CLI
-corepack pnpm --filter @harnessbridge/cli build
-
-# Build Windows installers and portable artifacts
-corepack pnpm dist
-
-# Build packages and run the package smoke test
+# 构建 Windows 安装版/便携版并执行打包冒烟测试
 corepack pnpm package:smoke
 
-# Verify product version consistency
+# 检查产品版本是否一致
 corepack pnpm version:check
 ```
 
-The root test command runs package tests with Vitest. Coverage includes protocol schemas, plugin SDK behavior, Core planning/execution, source fingerprints, write safety, commit recovery, transfer packages, real-adapter integration, CLI/MCP, renderer utilities, desktop validation, plugin isolation, and multi-plugin installation.
+## CLI 快速开始
 
-## Repository layout
+```bash
+# 构建 CLI
+corepack pnpm --filter @harnessbridge/cli build
 
-```text
-.
-├── apps/
-│   ├── cli/                 # hcp command line and MCP stdio server
-│   ├── desktop/             # Electron main process, preload, plugin manager, packaging
-│   └── renderer/            # React UI, migration wizard, library, settings, plugins
-├── packages/
-│   ├── core/                # Migration planner/executor, registry, jobs, backups, storage
-│   ├── protocol/            # HCP-1 manifests, IR, RPC, transfer plans, package schemas
-│   ├── plugin-sdk/          # HarnessAdapter types, stdio server/worker, runtime guards
-│   └── adapters/            # Bundled Claude Code, Codex, DSH, Antigravity, Alma, Mock
-├── plugins/                 # Curated store adapters and registry.json
-├── scripts/                 # Build, packaging, version, SBOM, and release utilities
-├── docs/                    # Protocol, plugin, design, and engineering documentation
-└── .github/                 # CI workflows
+# 查看命令
+node apps/cli/dist/index.js --help
+
+# 默认使用 Mock，适合验证协议和命令链路
+node apps/cli/dist/index.js plugins list --json
+node apps/cli/dist/index.js discover --plugin mock --json
+node apps/cli/dist/index.js read --plugin mock --session mock-session-1 --out session.ir.json --json
+node apps/cli/dist/index.js plan --source mock --target mock.target --input session.ir.json --dry-run --json
+node apps/cli/dist/index.js apply --plan plan.json --yes --json
+
+# 启动 MCP stdio 服务
+node apps/cli/dist/index.js mcp --stdio
 ```
 
-## Documentation
+切换到真实 Core 和内置适配器：
 
-- [Architecture and design](<docs/DESIGN.md>)
-- [HCP-1 protocol](<docs/protocol/HCP-1.md>)
-- [Plugin development and installation](<docs/plugins/README.md>)
-- [Documentation index](<docs/README.md>)
-- [Contributing](<CONTRIBUTING.md>)
+```powershell
+$env:HCP_ADAPTER = "core"
+node apps/cli/dist/index.js plugins list --json
+```
+
+POSIX shell 使用 `HCP_ADAPTER=core`。CLI 默认状态目录位于临时目录，可通过 `HCP_STATE_DIR` 或 `--state-dir` 指定；Core 数据库可通过 `HCP_CORE_DB` 指定。
+
+## 仓库结构
+
+```text
+apps/
+  desktop/    Electron 主进程、preload、IPC、CoreClient、插件管理
+  renderer/   React 页面、状态、主题和迁移向导
+  cli/        hcp 命令行与 MCP stdio 服务
+packages/
+  protocol/   HCP-1 Manifest、IR、TransferPlan、RPC 和 Schema
+  plugin-sdk/ HarnessAdapter 类型、插件 worker、运行时守卫和 AssetClient
+  core/       插件注册、会话服务、计划、执行、备份、审计和 SQLite
+  adapters/   内置 Claude Code、Codex、DSH、Antigravity、Alma、Mock 适配器
+plugins/      内置插件商店中的独立插件包
+scripts/      构建、打包、版本、隐私扫描、SBOM 和发布脚本
+docs/         协议、设计、插件和工程文档
+```
+
+## 进一步阅读
+
+- [架构与详细设计](<docs/DESIGN.zh-CN.md>)
+- [HCP-1 插件协议](<docs/protocol/HCP-1.md>)
+- [第三方插件开发与安装](<docs/plugins/README.md>)
+- [发布与升级规范](<docs/engineering/release.md>)
+- [贡献指南](<CONTRIBUTING.md>)

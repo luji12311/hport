@@ -2,7 +2,7 @@
 
 ## English
 
-- [README](../README.md)
+- [README](../README.en.md)
 - [Design](DESIGN.md)
 - [Plugin development](PLUGIN_DEVELOPMENT.md)
 - [Development guide](DEVELOPMENT_GUIDE.md)
@@ -12,7 +12,7 @@
 
 ## 中文
 
-- [项目说明](../README.zh-CN.md)
+- [项目说明](../README.md)
 - [设计文档](DESIGN.zh-CN.md)
 - [插件开发文档](PLUGIN_DEVELOPMENT.zh-CN.md)
 - [开发指南](DEVELOPMENT_GUIDE.zh-CN.md)
