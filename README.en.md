@@ -25,6 +25,40 @@ The desktop app uses Electron, React and TypeScript. The migration engine is ind
 
 <p align="center"><img src="docs/assets/hport-overview.png" width="920" alt="HPort migration wizard"></p>
 
+## Project focus
+
+### 1. Easy migration between AI applications
+
+HPort is not just a text exporter. Its core goal is to move complete conversations from one AI application to another:
+
+- Automatically discover local sessions in Claude Code, Codex, DSH, TRAE, Cursor, OpenCode, Aider and other tools.
+- Preserve user/assistant roles, reasoning, tool calls, tool results, images and artifact references.
+- Handle CLI projects, IDE workspaces, subagents and conversation branches.
+- Choose native write or handoff based on target capabilities and show every degradation explicitly.
+
+### 2. Migration between computers
+
+HPort also supports cross-device migration:
+
+- Export portable `.hcp` packages containing sessions, assets and integrity metadata.
+- Carry a package to another computer through a USB drive, cloud drive or local network.
+- Inspect sessions, assets and compatibility on the target computer, then import into the target AI application.
+- Everything is processed locally; conversations are not uploaded to an HPort server.
+
+### 3. Hard problems HPort solves
+
+| Challenge | HPort approach |
+|---|---|
+| Fragmented storage formats | Unified HCP-1 IR for JSONL, Zstd, SQLite, SQLCipher, JSON, protobuf and more |
+| Different project/workspace semantics | CLI project and IDE workspace models with automatic reuse or creation |
+| Lost tool calls and reasoning | Preserve reasoning, tool calls, tool results, images and artifacts with explicit degradation reports |
+| Written data invisible in the target app | Update transcript, indexes, metadata and sidecars, then require native UI acceptance |
+| Corrupt data after interruption | Source fingerprints, plan hashes, atomic publication, journals, read-back verification and exact rollback |
+| Slow loading with large histories | Parallel discovery, persistent cache, SQLite indexes and on-demand reads |
+| Private encrypted databases | SQLCipher decryption, HMAC verification and cache cleanup for tools such as TRAE |
+| Plugin permission and safety | Isolated workers, declared filesystem/network permissions, store validation and crash isolation |
+| Personal privacy | Local-first with no account, cloud database or conversation upload |
+
 ## What HPort does
 
 - Discovers local conversations across CLI, IDE, and desktop AI tools.
