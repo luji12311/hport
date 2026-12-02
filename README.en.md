@@ -1,10 +1,29 @@
-# HPort
+<p align="center">
+  <img src="apps/renderer/public/brand/hport-mark.svg" width="112" height="112" alt="HPort logo">
+</p>
 
+<h1 align="center">HPort</h1>
+<p align="center"><strong>Local-first AI conversation migration workbench</strong></p>
+<p align="center">Move conversations safely between Claude Code, Codex, DSH, TRAE, Cursor and other tools while preserving projects, tool calls, reasoning and full context.</p>
+<p align="center">
+  <a href="https://github.com/luji12311/hport/releases/latest">Download</a> ·
+  <a href="https://github.com/luji12311/hport/actions/workflows/ci.yml">CI</a> ·
+  <a href="README.md">中文</a>
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License">
+  <img src="https://img.shields.io/github/v/release/luji12311/hport" alt="Release">
+  <img src="https://github.com/luji12311/hport/actions/workflows/ci.yml/badge.svg" alt="CI">
+  <img src="https://img.shields.io/badge/Windows-10%2F11-blue" alt="Windows 10/11">
+</p>
 
-<p align="center"><a href="README.md">中文</a> | <strong>English</strong></p>
-HPort is a local-first AI conversation migration app built with Electron, React, and TypeScript. It reads conversations from supported AI tools, converts them to the HCP-1 intermediate representation, and writes them into a target tool's native storage when that tool supports native writes.
+HPort is a local-first AI conversation migration workbench. It reads sessions from supported AI tools into a unified intermediate representation, writes them into each target tool's native format, and provides preflight checks, backups, verification, audit history and rollback.
 
-The desktop app, CLI, and MCP server share the same Core migration engine. HPort does not require an account or a cloud service to migrate conversations.
+The desktop app uses Electron, React and TypeScript. The migration engine is independent from Electron, so the desktop GUI, CLI and MCP server share the same HCP-1 Core.
+
+## Interface preview
+
+<p align="center"><img src="docs/assets/hport-overview.png" width="920" alt="HPort migration wizard"></p>
 
 ## What HPort does
 
@@ -254,6 +273,115 @@ The root test command runs package tests with Vitest. Coverage includes protocol
 ├── docs/                    # Protocol, plugin, design, and engineering documentation
 └── .github/                 # CI workflows
 ```
+
+## Detailed features
+
+### Conversation library and workspaces
+
+- Aggregate CLI, IDE and desktop AI tools in one interface.
+- Group by application, project/workspace and session mode; IDE tools such as TRAE and Cursor use real project directories.
+- Search by title and filter by time, project, chat/project mode and lifecycle.
+- Preview messages, tool calls, tool results and reasoning.
+- Rename, archive, restore and delete local sessions.
+
+### Migration wizard and preflight
+
+- Detect source and target tools automatically and show capability and write-level matrices.
+- The third-step preflight only detects the target instead of loading every target session.
+- Reuse the source project, choose an existing project/workspace, or use a custom path.
+- Skip, copy, fork and overwrite policies with optional automatic backups.
+- Scan for common keys, tokens, passwords, private keys and internal URLs; prompt, redact or block.
+- Batch migration supports concurrency, per-item results, pause-on-failure and progress updates.
+
+### Plugin store and extensions
+
+- Ten bundled official plugins for Claude Code, Antigravity, TRAE, Cursor, Pi, WorkBuddy, Qwen Code, OpenCode, Aider and Continue.
+- Install from a local folder, GitHub or GitCode.
+- A repository containing multiple `plugin.json` files is installed as a batch.
+- External plugins run in isolated child processes with declared filesystem and network permissions.
+
+### Cross-device transfer packages
+
+- Export portable `.hcp` packages with sessions, assets and integrity metadata.
+- Inspect a package on another device and import it into a target tool.
+- Package validation, source identification and import reports are included.
+
+### CLI and MCP
+
+- The `hcp` CLI covers discover, read, plan, write, verify, rollback and resume operations.
+- `hcp mcp --stdio` exposes the same Core through the Model Context Protocol.
+- CLI and desktop share protocol, planner, executor and storage safety logic.
+
+### Safety and recovery
+
+- HCP-1 IR preserves roles, reasoning, tool calls, tool results, images and artifact references.
+- Source fingerprints, plan hashes, idempotency keys and stable transfer keys prevent duplicate or unsafe writes.
+- File adapters use atomic publication; database adapters use transactions and compensating rollback.
+- Pre-write journals, read-back verification, crash recovery and exact rollback.
+- Ambiguous commits are marked `COMMIT_UNKNOWN` instead of being reported as success.
+
+### Performance and offline experience
+
+- Parallel discovery, per-plugin timeouts, persistent discovery cache and delayed background refresh.
+- Codex uses a SQLite thread index instead of decompressing every ZST rollout.
+- Batch migration clears the IR cache per item and yields to the event loop to control memory.
+- The core migration flow needs no account, cloud database or conversation upload.
+
+## References and acknowledgements
+
+HPort researched or drew design inspiration from the following projects for storage formats, runtime reads, SQLCipher handling, transcript export and migration safety.
+
+### Cursor, IDE and transcripts
+
+| Project | Reference area |
+|---|---|
+| [S2thend/cursor-history](https://github.com/S2thend/cursor-history) | Composer, Agent transcript and Store/ACP discovery, search, export, backup and restore |
+| [S2thend/cursor-history-mcp](https://github.com/S2thend/cursor-history-mcp) | Cursor history exposed as an MCP service |
+| [ay-bh/chat-history](https://github.com/ay-bh/chat-history) | Cursor IDE/CLI/Hooks read-only indexing, BM25 search and incremental fingerprints |
+| [skillsynchq/txcript](https://github.com/skillsynchq/txcript) | Unified IDE Composer and CLI Store model, native writes and UI oracle documentation |
+| [xhluca/session-migrate](https://github.com/xhluca/session-migrate) | Multi-harness migration and Cursor CLI Store compatibility |
+| [Nwflower/dsh-chat-import](https://github.com/Nwflower/dsh-chat-import) | Cursor JSONL, composerHeaders, idempotency, degradation and WAL fingerprints |
+| [thomas-pedersen/cursor-chat-browser](https://github.com/thomas-pedersen/cursor-chat-browser) | Workspace/global reads, search and Markdown/HTML/PDF export |
+| [saharmor/cursor-view](https://github.com/saharmor/cursor-view) | Cursor history browsing, search and JSON/HTML export |
+| [mikhailsal/cursor-chronicle](https://github.com/mikhailsal/cursor-chronicle) | FTS, extraction, statistics, Markdown and backup/restore |
+| [Cedriccmh/cursor-trace-exporter](https://github.com/Cedriccmh/cursor-trace-exporter) | Detailed JSON, tool-call and thinking export |
+
+### TRAE, SQLCipher and export
+
+| Project | Reference area |
+|---|---|
+| [yororoA/Trae2OpenCode](https://github.com/yororoA/Trae2OpenCode) | TRAE runtime CDP reads, pagination, tool results and isolated round trips |
+| [0xnolanyu/trae-chat-exporter](https://github.com/0xnolanyu/trae-chat-exporter) | TRAE SQLCipher key recovery and export research |
+| [ZedeX/trae-chat-decrypt](https://github.com/ZedeX/trae-chat-decrypt) | TRAE schema evidence, memory key recovery and SQLCipher decryption |
+| [yiyiqd/trae-session-export](https://github.com/yiyiqd/trae-session-export) | `server_history_info`, `history_v2` and task-summary fallback |
+| [xitula/trae-session-export](https://github.com/xitula/trae-session-export) | TRAE fixed-key compatibility and page decryption |
+| [yuanjing001/trae-chats-exporter](https://github.com/yuanjing001/trae-chats-exporter) | Memento/legacy ChatStore thought, tool and finish-summary rendering |
+| [ameca42/trae-chat-export-to-markdown](https://github.com/ameca42/trae-chat-export-to-markdown) | Memento `state.vscdb` path discovery |
+| [talesov/aitools-extraction](https://github.com/talesov/aitools-extraction) | Schema fingerprints, consistent snapshots and provenance |
+| [hexxyan/trae-db-recovery](https://github.com/hexxyan/trae-db-recovery) | Corrupt database recovery and draft fallback |
+| [RyanRuiLiu/trae-cn-chat-share](https://github.com/RyanRuiLiu/trae-cn-chat-share) | SQLCipher HMAC, WAL, re-encryption and atomic replacement |
+| [fanchen000/ChatExporter](https://github.com/fanchen000/ChatExporter) | Unified tool-call and tool-result message model |
+| [Oh-My-Trae/trae-db-decrypt](https://github.com/Oh-My-Trae/trae-db-decrypt) | Memory key recovery and pure-Python page decryption |
+| [taxueseek/session-digger](https://github.com/taxueseek/session-digger) | Cross-tool read-only indexing and FTS patterns |
+| [shennian-studio/db-archive-skill](https://github.com/shennian-studio/db-archive-skill) | Key recovery, decryption and clean JSONL pipeline |
+| [Tools-sammeng5232/chat-export-hub](https://github.com/Tools-sammeng5232/chat-export-hub) | Multi-agent live export hub and scheduling patterns |
+
+### Migration frameworks, protocols and UI
+
+| Project | Reference area |
+|---|---|
+| [Delight0628/SessionHarbor](https://github.com/Delight0628/SessionHarbor) | Backup, dry-run, transaction and rollback patterns |
+| [Model Context Protocol](https://github.com/modelcontextprotocol/modelcontextprotocol) | MCP stdio and tool protocol design |
+| [Cursor documentation](https://cursor.com/docs/) | IDE session storage, Share/Fork, Hooks and import/export boundaries |
+| [Magpie](https://usemagpie.ai) | Desktop information density and local agent management UI |
+
+These are research and design references. HPort does not bundle their code, and each project remains under its own license. Detailed local research notes live under `docs/implementation/` and are not part of the public repository.
+
+## License
+
+HPort is released under the [MIT License](LICENSE).
+
+Bundled fonts retain their upstream licenses: Noto Sans SC uses the SIL Open Font License, and DejaVu Sans Mono uses the DejaVu Fonts License.
 
 ## Documentation
 

@@ -1,10 +1,29 @@
-# HPort
+<p align="center">
+  <img src="apps/renderer/public/brand/hport-mark.svg" width="112" height="112" alt="HPort logo">
+</p>
 
+<h1 align="center">HPort</h1>
+<p align="center"><strong>本地优先的 AI 对话迁移工作台</strong></p>
+<p align="center">在 Claude Code、Codex、DSH、TRAE、Cursor 等工具之间安全迁移对话，保留项目、工具调用、思考过程和完整上下文。</p>
+<p align="center">
+  <a href="https://github.com/luji12311/hport/releases/latest">下载</a> ·
+  <a href="https://github.com/luji12311/hport/actions/workflows/ci.yml">CI</a> ·
+  <a href="README.en.md">English</a>
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License">
+  <img src="https://img.shields.io/github/v/release/luji12311/hport" alt="Release">
+  <img src="https://github.com/luji12311/hport/actions/workflows/ci.yml/badge.svg" alt="CI">
+  <img src="https://img.shields.io/badge/Windows-10%2F11-blue" alt="Windows 10/11">
+</p>
 
-<p align="center"><strong>中文</strong> | <a href="README.en.md">English</a></p>
 HPort 是一个本地优先的 AI 对话迁移工作台。它把不同 AI 工具中的会话读取为统一中间表示（IR），再按照目标工具的原生格式写入，并提供预检、备份、验证、审计和回滚。
 
 桌面端使用 Electron、React 和 TypeScript；迁移引擎与 Electron 解耦，桌面 GUI、CLI 和 MCP 共用同一个 HCP-1 Core。
+
+## 界面预览
+
+<p align="center"><img src="docs/assets/hport-overview.png" width="920" alt="HPort migration wizard"></p>
 
 ## 功能概览
 
@@ -213,6 +232,115 @@ plugins/      内置插件商店中的独立插件包
 scripts/      构建、打包、版本、隐私扫描、SBOM 和发布脚本
 docs/         协议、设计、插件和工程文档
 ```
+
+## 详细功能
+
+### 对话库与工作区
+
+- 在一个界面中聚合 CLI、IDE 和桌面端 AI 工具。
+- 按应用、项目/工作区、会话模式分组；TRAE、Cursor 等 IDE 工具按真实项目目录展示。
+- 支持标题搜索、时间范围、项目、对话/项目模式和生命周期筛选。
+- 预览消息、工具调用、工具结果和思考过程。
+- 支持重命名、归档、恢复和删除本地会话。
+
+### 迁移向导与预检
+
+- 自动识别来源和目标工具，展示能力矩阵与可写入级别。
+- 第三步预检只做目标检测，不拉取目标全部会话，避免长时间等待。
+- 支持复用源项目、选择已有项目/工作区、自定义路径。
+- 支持跳过、复制、新建和覆盖策略，可配置自动备份。
+- 内置常见密钥、令牌、密码、私钥和内网地址扫描，可提示、脱敏或阻止。
+- 批量迁移支持并发、逐项结果、失败暂停和进度反馈。
+
+### 插件商店与扩展
+
+- 内置 10 个官方插件，覆盖 Claude Code、Antigravity、TRAE、Cursor、Pi、WorkBuddy、Qwen Code、OpenCode、Aider 和 Continue。
+- 支持本地文件夹、GitHub 和 GitCode 安装。
+- 一个仓库包含多个 `plugin.json` 时自动批量安装。
+- 外部插件运行在独立子进程，按声明的文件系统和网络权限执行。
+
+### 跨设备迁移包
+
+- 导出 `.hcp` 可移植迁移包，包含会话、资产和校验信息。
+- 在另一台设备上检查迁移包，再导入目标工具。
+- 支持包完整性校验、来源识别和导入结果报告。
+
+### CLI 与 MCP
+
+- `hcp` CLI 提供发现、读取、计划、写入、验证、回滚和恢复命令。
+- `hcp mcp --stdio` 通过 Model Context Protocol 暴露同一套 Core 能力。
+- CLI 与桌面端共享协议、规划器、执行器和存储安全机制。
+
+### 安全与可恢复性
+
+- HCP-1 统一 IR，保留消息角色、思考、工具调用、工具结果、图片和产物引用。
+- 源指纹、计划哈希、幂等键和稳定迁移键防止重复与误写。
+- 文件型适配器使用原子发布；数据库型适配器使用事务和补偿回滚。
+- 写前 journal、写后读回验证、崩溃恢复和精确回滚。
+- 无法确定提交结果时明确标记 `COMMIT_UNKNOWN`，不伪装成功。
+
+### 性能与离线体验
+
+- 并行发现、单插件超时、持久化发现缓存和延迟后台刷新。
+- Codex 使用 SQLite 线程索引，避免逐个解压 ZST rollout。
+- 批量迁移逐项清理 IR 缓存并让出事件循环，控制内存占用。
+- 核心迁移流程无需账号、云数据库或对话上传。
+
+## 参考与致谢
+
+HPort 在存储格式、运行时读取、SQLCipher 处理、transcript 导出和迁移安全方面调研或参考了以下项目。
+
+### Cursor、IDE 与 transcript
+
+| 项目 | 参考内容 |
+|---|---|
+| [S2thend/cursor-history](https://github.com/S2thend/cursor-history) | Composer、Agent transcript、Store/ACP 的发现、搜索、导出、备份与恢复 |
+| [S2thend/cursor-history-mcp](https://github.com/S2thend/cursor-history-mcp) | 将 Cursor 历史能力包装为 MCP 服务 |
+| [ay-bh/chat-history](https://github.com/ay-bh/chat-history) | Cursor IDE/CLI/Hooks 只读索引、BM25 搜索和增量指纹 |
+| [skillsynchq/txcript](https://github.com/skillsynchq/txcript) | IDE Composer 与 CLI Store 的统一模型、原生写入和 UI oracle 文档 |
+| [xhluca/session-migrate](https://github.com/xhluca/session-migrate) | 多 harness 会话迁移与 Cursor CLI Store 兼容 |
+| [Nwflower/dsh-chat-import](https://github.com/Nwflower/dsh-chat-import) | Cursor JSONL、composerHeaders、幂等、降级和 WAL 指纹 |
+| [thomas-pedersen/cursor-chat-browser](https://github.com/thomas-pedersen/cursor-chat-browser) | workspace/global 读取、搜索和 Markdown/HTML/PDF 导出 |
+| [saharmor/cursor-view](https://github.com/saharmor/cursor-view) | Cursor 历史浏览、搜索和 JSON/HTML 导出 |
+| [mikhailsal/cursor-chronicle](https://github.com/mikhailsal/cursor-chronicle) | FTS、提取、统计、Markdown 和备份恢复 |
+| [Cedriccmh/cursor-trace-exporter](https://github.com/Cedriccmh/cursor-trace-exporter) | 详细 JSON、工具调用和 thinking 字段导出 |
+
+### TRAE、SQLCipher 与导出
+
+| 项目 | 参考内容 |
+|---|---|
+| [yororoA/Trae2OpenCode](https://github.com/yororoA/Trae2OpenCode) | TRAE 运行时 CDP 读取、分页、工具结果和隔离往返 |
+| [0xnolanyu/trae-chat-exporter](https://github.com/0xnolanyu/trae-chat-exporter) | TRAE SQLCipher 提钥与导出流程研究 |
+| [ZedeX/trae-chat-decrypt](https://github.com/ZedeX/trae-chat-decrypt) | TRAE schema 证据、内存提钥和 SQLCipher 解密 |
+| [yiyiqd/trae-session-export](https://github.com/yiyiqd/trae-session-export) | `server_history_info`、`history_v2` 和任务摘要回退 |
+| [xitula/trae-session-export](https://github.com/xitula/trae-session-export) | TRAE 固定 key 兼容与逐页解密 |
+| [yuanjing001/trae-chats-exporter](https://github.com/yuanjing001/trae-chats-exporter) | memento/旧 ChatStore 的 thought、tool 和 finish summary 展示 |
+| [ameca42/trae-chat-export-to-markdown](https://github.com/ameca42/trae-chat-export-to-markdown) | memento `state.vscdb` 路径发现 |
+| [talesov/aitools-extraction](https://github.com/talesov/aitools-extraction) | schema fingerprint、一致快照和 provenance 设计 |
+| [hexxyan/trae-db-recovery](https://github.com/hexxyan/trae-db-recovery) | 损坏库恢复和草稿旁路 |
+| [RyanRuiLiu/trae-cn-chat-share](https://github.com/RyanRuiLiu/trae-cn-chat-share) | SQLCipher HMAC、WAL、重加密和原子替换 |
+| [fanchen000/ChatExporter](https://github.com/fanchen000/ChatExporter) | 工具调用/工具结果统一消息模型 |
+| [Oh-My-Trae/trae-db-decrypt](https://github.com/Oh-My-Trae/trae-db-decrypt) | 内存提钥和纯 Python 页解密 |
+| [taxueseek/session-digger](https://github.com/taxueseek/session-digger) | 跨工具只读索引与 FTS 思路 |
+| [shennian-studio/db-archive-skill](https://github.com/shennian-studio/db-archive-skill) | 提钥、解密和清洁 JSONL 流水线 |
+| [Tools-sammeng5232/chat-export-hub](https://github.com/Tools-sammeng5232/chat-export-hub) | 多 Agent live export hub 与调度思路 |
+
+### 迁移框架、协议与界面
+
+| 项目 | 参考内容 |
+|---|---|
+| [Delight0628/SessionHarbor](https://github.com/Delight0628/SessionHarbor) | 备份、dry-run、事务和回滚框架 |
+| [Model Context Protocol](https://github.com/modelcontextprotocol/modelcontextprotocol) | MCP stdio 与工具协议设计 |
+| [Cursor 官方文档](https://cursor.com/docs/) | IDE 会话存储、Share/Fork、Hooks 和导入导出边界 |
+| [Magpie](https://usemagpie.ai) | 桌面端信息密度和本地 Agent 管理界面参考 |
+
+这些项目是研究和设计参考，不代表 HPort 捆绑了它们的代码；各项目遵循各自许可证。完整调研笔记见 `docs/implementation/`（本地开发资料，不随公开仓库发布）。
+
+## 许可证
+
+HPort 使用 [MIT License](LICENSE)。
+
+内置字体遵循对应开源许可证：Noto Sans SC 使用 SIL Open Font License，DejaVu Sans Mono 使用 DejaVu Fonts License。
 
 ## 进一步阅读
 
