@@ -63,12 +63,14 @@ if (sbom.bomFormat !== "CycloneDX" || !Array.isArray(sbom.components) || sbom.co
 }
 
 const manifest = JSON.parse(await readFile(path.join(releaseDir, "release-manifest.json"), "utf8"));
-if (manifest.version !== version || !Array.isArray(manifest.files) || manifest.files.length !== checksumMap.size) {
-  throw new Error("Release manifest version or file count does not match the checksum list.");
+if (manifest.version !== version || !Array.isArray(manifest.files) || manifest.files.length === 0 || checksumMap.size === 0) {
+  throw new Error("Release manifest or public checksum list is invalid.");
 }
-for (const record of manifest.files) {
-  if (checksumMap.get(record.path) !== record.sha256) {
-    throw new Error(`Release manifest checksum mismatch: ${record.path}`);
+const manifestByPath = new Map(manifest.files.map((record) => [record.path, record]));
+for (const [assetPath, checksum] of checksumMap) {
+  const record = manifestByPath.get(assetPath);
+  if (!record || record.sha256 !== checksum) {
+    throw new Error(`Release manifest checksum mismatch: ${assetPath}`);
   }
 }
 
