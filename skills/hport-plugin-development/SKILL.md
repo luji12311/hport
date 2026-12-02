@@ -106,7 +106,7 @@ A plugin that writes only the canonical transcript but skips the index/metadata 
 - Declare every read/write root in `plugin.json` and runtime manifest extensions.
 - Do not create the user's workspace directory from a plugin unless that exact path is an approved write root.
 - Stage temporary files inside an allowed data root.
-- Keep SQLCipher plaintext snapshots out of persistent storage.
+- Keep sensitive runtime snapshots out of persistent storage.
 
 ### Package as a plugin
 
@@ -160,7 +160,7 @@ Verify:
 ### TRAE
 
 - Official Markdown export is a valid plaintext source.
-- Native SQLCipher write requires a verified key path and full UI oracle.
+- Private native writes require a verified compatibility path and full UI oracle.
 - `createSession/sendMessage` can seed user input but cannot inject assistant/tool history.
 - Keep native write disabled until a copied-profile test passes list/open/content/resume/rollback.
 

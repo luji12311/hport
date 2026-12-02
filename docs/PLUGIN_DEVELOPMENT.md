@@ -510,7 +510,7 @@ Rollback is part of the write contract, including side effects that users see.
 - Keep cancellation safe before publication and explicit after publication.
 - Report `ROLLBACK_NOT_SAFE` when a pre-existing target lacks a restorable backup.
 - Recheck rollback limits after native resume; a resumed session may contain new user data.
-- Keep SQLCipher plaintext snapshots, memory dumps, and recovered keys out of persistent storage.
+- Keep sensitive runtime snapshots, memory dumps, and credentials out of persistent storage.
 
 For multi-file formats, a journal coordinates per-file atomic publication. Describe the transaction boundary accurately; per-file rename is recoverable coordination, while a single filesystem-level multi-file atomic operation is a different guarantee.
 

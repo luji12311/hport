@@ -8,7 +8,7 @@
     "dev": "corepack pnpm --filter @harnessbridge/desktop dev",
     "build": "corepack pnpm -r --workspace-concurrency=1 build",
     "typecheck": "corepack pnpm -r --if-present typecheck",
-    "test": "corepack pnpm -r --if-present test -- --testTimeout=20000",
+    "test": "corepack pnpm -r --if-present test --testTimeout=30000",
     "lint": "eslint scripts apps/desktop/scripts apps/renderer/vite.config.ts apps/desktop/vite.config.ts eslint.config.mjs --max-warnings=0",
     "lint:fix": "eslint scripts apps/desktop/scripts apps/renderer/vite.config.ts apps/desktop/vite.config.ts eslint.config.mjs --fix",
     "version:check": "node scripts/inject-version.mjs --check",

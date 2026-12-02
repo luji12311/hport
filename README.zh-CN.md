@@ -49,13 +49,12 @@ HPort 的核心目标不是“导出几个文本文件”，而是把完整对�
 
 | 难点 | HPort 的解决方式 |
 |---|---|
-| 数据格式碎片化 | 统一 HCP-1 IR，兼容 JSONL、Zstd、SQLite、SQLCipher、JSON、protobuf 等存储 |
+| 数据格式碎片化 | 统一 HCP-1 IR，兼容 JSONL、Zstd、SQLite、JSON、protobuf 等存储 |
 | 项目/工作区语义不一致 | CLI 按项目、IDE 按工作区建模，自动复用或创建目标项目 |
 | 工具调用与思考过程丢失 | 保留 reasoning、tool call、tool result、图片和产物引用，并报告降级 |
 | 写入成功但目标软件看不到 | 同时处理 transcript、索引、元数据和 sidecar，并进行原生 UI 验收 |
 | 迁移中断导致数据损坏 | 源指纹、计划哈希、原子发布、journal、读回验证和精确回滚 |
 | 大量历史会话加载慢 | 并行发现、持久化缓存、SQLite 索引和按需读取 |
-| 私有加密数据库难读 | 针对 TRAE 等工具实现 SQLCipher 解密、HMAC 校验和缓存清理 |
 | 插件权限与安全 | 独立 Worker、声明式文件/网络权限、商店校验和崩溃隔离 |
 | 个人隐私 | 本地优先，无账号、无云数据库、无对话上传 |
 
@@ -322,7 +321,7 @@ docs/         协议、设计、插件和工程文档
 
 ## 参考与致谢
 
-HPort 在存储格式、运行时读取、SQLCipher 处理、transcript 导出和迁移安全方面调研或参考了以下项目。
+HPort 在存储格式、会话导出、transcript 兼容和迁移安全方面调研或参考了以下项目。
 
 ### Cursor、IDE 与 transcript
 
@@ -339,24 +338,16 @@ HPort 在存储格式、运行时读取、SQLCipher 处理、transcript 导出�
 | [mikhailsal/cursor-chronicle](https://github.com/mikhailsal/cursor-chronicle) | FTS、提取、统计、Markdown 和备份恢复 |
 | [Cedriccmh/cursor-trace-exporter](https://github.com/Cedriccmh/cursor-trace-exporter) | 详细 JSON、工具调用和 thinking 字段导出 |
 
-### TRAE、SQLCipher 与导出
+### TRAE 导出与兼容
 
 | 项目 | 参考内容 |
 |---|---|
 | [yororoA/Trae2OpenCode](https://github.com/yororoA/Trae2OpenCode) | TRAE 运行时 CDP 读取、分页、工具结果和隔离往返 |
-| [0xnolanyu/trae-chat-exporter](https://github.com/0xnolanyu/trae-chat-exporter) | TRAE SQLCipher 提钥与导出流程研究 |
-| [ZedeX/trae-chat-decrypt](https://github.com/ZedeX/trae-chat-decrypt) | TRAE schema 证据、内存提钥和 SQLCipher 解密 |
 | [yiyiqd/trae-session-export](https://github.com/yiyiqd/trae-session-export) | `server_history_info`、`history_v2` 和任务摘要回退 |
-| [xitula/trae-session-export](https://github.com/xitula/trae-session-export) | TRAE 固定 key 兼容与逐页解密 |
 | [yuanjing001/trae-chats-exporter](https://github.com/yuanjing001/trae-chats-exporter) | memento/旧 ChatStore 的 thought、tool 和 finish summary 展示 |
 | [ameca42/trae-chat-export-to-markdown](https://github.com/ameca42/trae-chat-export-to-markdown) | memento `state.vscdb` 路径发现 |
-| [talesov/aitools-extraction](https://github.com/talesov/aitools-extraction) | schema fingerprint、一致快照和 provenance 设计 |
-| [hexxyan/trae-db-recovery](https://github.com/hexxyan/trae-db-recovery) | 损坏库恢复和草稿旁路 |
-| [RyanRuiLiu/trae-cn-chat-share](https://github.com/RyanRuiLiu/trae-cn-chat-share) | SQLCipher HMAC、WAL、重加密和原子替换 |
 | [fanchen000/ChatExporter](https://github.com/fanchen000/ChatExporter) | 工具调用/工具结果统一消息模型 |
-| [Oh-My-Trae/trae-db-decrypt](https://github.com/Oh-My-Trae/trae-db-decrypt) | 内存提钥和纯 Python 页解密 |
 | [taxueseek/session-digger](https://github.com/taxueseek/session-digger) | 跨工具只读索引与 FTS 思路 |
-| [shennian-studio/db-archive-skill](https://github.com/shennian-studio/db-archive-skill) | 提钥、解密和清洁 JSONL 流水线 |
 | [Tools-sammeng5232/chat-export-hub](https://github.com/Tools-sammeng5232/chat-export-hub) | 多 Agent live export hub 与调度思路 |
 
 ### 迁移框架、协议与界面

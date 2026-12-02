@@ -1,21 +1,20 @@
-# TRAE read-only adapter
+# TRAE adapter
 
-This plugin discovers and reads local TRAE / TRAE CN sessions without modifying TRAE data.
+Read-only HCP-1 adapter for TRAE CN and TRAE desktop sessions.
 
-Verified read paths:
+## Supported sources
 
-- `User/**/state.vscdb` → `ItemTable` → `memento/icube-ai-agent-storage*`
-- `ItemTable` → `icube-ai-agent-storage-input-history` (workspace-level cache; reported as unattributed metadata)
-- Native SQLCipher database `ModularData/ai-agent/database.db`, automatically decrypted to a cached plaintext snapshot under the plugin data root
-- Optional plaintext native SQLite snapshot through `TRAE_DECRYPTED_DB`, using `chat_session`, `chat_message`, `chat_message_general`, and `chat_message_task`
-- Optional raw key override through `TRAE_SQLCIPHER_KEY`
+- Local session metadata and message history from supported TRAE versions.
+- Workspace and project metadata used to group conversations.
+- Reasoning, tool calls and tool results when present in the local session format.
 
-The default TRAE CN raw key is verified with the page-1 HMAC before decryption. The source database is never modified. Cache entries are keyed by source path, size, mtime, and key fingerprint.
+## Behavior
 
-Write methods are deliberately degraded:
+- The source application data is never modified.
+- Parsed metadata is cached under the plugin data root for faster repeat reads.
+- Unsupported versions or incomplete records are reported as degradations.
+- Native write is not enabled; migration uses handoff or another writable target.
 
-- `planWrite` returns a handoff-only plan with `nativeWrite: false`.
-- `beginWrite` stages the plan in memory only.
-- `commitWrite` returns `CAPABILITY_UNAVAILABLE`.
-- `rollbackWrite` clears the in-memory staged operation.
-- `verifySession` verifies source readability/fingerprint and explicitly fails a native-write expectation.
+## Verification
+
+`scripts/verify.mjs` checks manifest equality, runtime roots, session discovery, message roles, tool-call/result pairing, source preservation and handoff-only write behavior.

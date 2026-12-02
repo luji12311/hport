@@ -49,13 +49,12 @@ HPort also supports cross-device migration:
 
 | Challenge | HPort approach |
 |---|---|
-| Fragmented storage formats | Unified HCP-1 IR for JSONL, Zstd, SQLite, SQLCipher, JSON, protobuf and more |
+| Fragmented storage formats | Unified HCP-1 IR for JSONL, Zstd, SQLite, JSON, protobuf and more |
 | Different project/workspace semantics | CLI project and IDE workspace models with automatic reuse or creation |
 | Lost tool calls and reasoning | Preserve reasoning, tool calls, tool results, images and artifacts with explicit degradation reports |
 | Written data invisible in the target app | Update transcript, indexes, metadata and sidecars, then require native UI acceptance |
 | Corrupt data after interruption | Source fingerprints, plan hashes, atomic publication, journals, read-back verification and exact rollback |
 | Slow loading with large histories | Parallel discovery, persistent cache, SQLite indexes and on-demand reads |
-| Private encrypted databases | SQLCipher decryption, HMAC verification and cache cleanup for tools such as TRAE |
 | Plugin permission and safety | Isolated workers, declared filesystem/network permissions, store validation and crash isolation |
 | Personal privacy | Local-first with no account, cloud database or conversation upload |
 
@@ -363,7 +362,7 @@ The root test command runs package tests with Vitest. Coverage includes protocol
 
 ## References and acknowledgements
 
-HPort researched or drew design inspiration from the following projects for storage formats, runtime reads, SQLCipher handling, transcript export and migration safety.
+HPort researched or drew design inspiration from the following projects for storage formats, session export, transcript compatibility and migration safety.
 
 ### Cursor, IDE and transcripts
 
@@ -380,24 +379,16 @@ HPort researched or drew design inspiration from the following projects for stor
 | [mikhailsal/cursor-chronicle](https://github.com/mikhailsal/cursor-chronicle) | FTS, extraction, statistics, Markdown and backup/restore |
 | [Cedriccmh/cursor-trace-exporter](https://github.com/Cedriccmh/cursor-trace-exporter) | Detailed JSON, tool-call and thinking export |
 
-### TRAE, SQLCipher and export
+### TRAE export and compatibility
 
 | Project | Reference area |
 |---|---|
 | [yororoA/Trae2OpenCode](https://github.com/yororoA/Trae2OpenCode) | TRAE runtime CDP reads, pagination, tool results and isolated round trips |
-| [0xnolanyu/trae-chat-exporter](https://github.com/0xnolanyu/trae-chat-exporter) | TRAE SQLCipher key recovery and export research |
-| [ZedeX/trae-chat-decrypt](https://github.com/ZedeX/trae-chat-decrypt) | TRAE schema evidence, memory key recovery and SQLCipher decryption |
 | [yiyiqd/trae-session-export](https://github.com/yiyiqd/trae-session-export) | `server_history_info`, `history_v2` and task-summary fallback |
-| [xitula/trae-session-export](https://github.com/xitula/trae-session-export) | TRAE fixed-key compatibility and page decryption |
 | [yuanjing001/trae-chats-exporter](https://github.com/yuanjing001/trae-chats-exporter) | Memento/legacy ChatStore thought, tool and finish-summary rendering |
 | [ameca42/trae-chat-export-to-markdown](https://github.com/ameca42/trae-chat-export-to-markdown) | Memento `state.vscdb` path discovery |
-| [talesov/aitools-extraction](https://github.com/talesov/aitools-extraction) | Schema fingerprints, consistent snapshots and provenance |
-| [hexxyan/trae-db-recovery](https://github.com/hexxyan/trae-db-recovery) | Corrupt database recovery and draft fallback |
-| [RyanRuiLiu/trae-cn-chat-share](https://github.com/RyanRuiLiu/trae-cn-chat-share) | SQLCipher HMAC, WAL, re-encryption and atomic replacement |
 | [fanchen000/ChatExporter](https://github.com/fanchen000/ChatExporter) | Unified tool-call and tool-result message model |
-| [Oh-My-Trae/trae-db-decrypt](https://github.com/Oh-My-Trae/trae-db-decrypt) | Memory key recovery and pure-Python page decryption |
 | [taxueseek/session-digger](https://github.com/taxueseek/session-digger) | Cross-tool read-only indexing and FTS patterns |
-| [shennian-studio/db-archive-skill](https://github.com/shennian-studio/db-archive-skill) | Key recovery, decryption and clean JSONL pipeline |
 | [Tools-sammeng5232/chat-export-hub](https://github.com/Tools-sammeng5232/chat-export-hub) | Multi-agent live export hub and scheduling patterns |
 
 ### Migration frameworks, protocols and UI

@@ -21,8 +21,8 @@
 ## TRAE CN
 
 - Official API is one-way Markdown export; no session import or extension history injection API.
-- SQLCipher key is not on disk and has no official API; it was recoverable only from an isolated native process during research.
-- A pure Node SQLCipher page codec + `node:sqlite` writer passed DB-level write/restart/rollback.
+- Private database access has no stable public API and requires an isolated compatibility path.
+- A version-pinned compatibility writer passed database-level write/restart/rollback checks.
 - Native UI oracle was blocked by `logged out` / `boot_config_not_ready`; AI Tasks showed zero sessions and RPC returned 503.
 - Keep read-only until an official key channel and logged-in UI oracle exist.
 - Never retain plaintext DBs, memory dumps, or hard-coded keys from research.
